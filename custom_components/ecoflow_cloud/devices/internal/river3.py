@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from homeassistant.components.select import SelectEntity
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.components.number import NumberEntity
@@ -33,8 +35,6 @@ from custom_components.ecoflow_cloud.select import (
 from custom_components.ecoflow_cloud.sensor import (
     CapacitySensorEntity,
     CyclesSensorEntity,
-    FanSensorEntity,
-    FrequencySensorEntity,
     InEnergySensorEntity,
     InEnergySolarSensorEntity,
     InMilliampSensorEntity,
@@ -42,20 +42,178 @@ from custom_components.ecoflow_cloud.sensor import (
     InWattsSensorEntity,
     LevelSensorEntity,
     MilliVoltSensorEntity,
-    MiscSensorEntity,
     OutEnergySensorEntity,
-    OutVoltSensorEntity,
     OutWattsSensorEntity,
     QuotaStatusSensorEntity,
     RemainSensorEntity,
     StateOfHealthSensorEntity,
     TempSensorEntity,
-    VoltSensorEntity,
-    WattsSensorEntity,
 )
 from custom_components.ecoflow_cloud.switch import BeeperEntity, EnabledEntity
 
 _LOGGER = logging.getLogger(__name__)
+
+
+class PackType:
+    """Detected type of battery pack"""
+    MAIN = "main"
+    EXPANSION = "expansion"
+    RAPID_POWER_BANK = "rapid_power_bank"
+
+
+def _identify_pack_type(bms_data: dict[str, Any]) -> str:
+    """Identify pack type from BMS heartbeat data.
+
+    Heuristics:
+    - Rapid Power Bank: pack_sn contains "PC0C" or "PB" in SN
+    - Expansion Battery: pack num > 0
+    - Main Battery: pack num == 0
+    """
+    pack_sn = str(bms_data.get("bms_sn", "") or bms_data.get("pack_sn", ""))
+
+    # Rapid Power Bank typically has "PC0C" or "PB" in SN
+    if "PC0C" in pack_sn or "PB" in pack_sn:
+        return PackType.RAPID_POWER_BANK
+
+    # Otherwise assume expansion battery if pack num > 0
+    if bms_data.get("num", 0) > 0:
+        return PackType.EXPANSION
+
+    return PackType.MAIN
+
+
+def _get_pack_display_name(pack_type: str) -> str:
+    """Get display name for pack type"""
+    if pack_type == PackType.RAPID_POWER_BANK:
+        return "Rapid Power Bank"
+    elif pack_type == PackType.EXPANSION:
+        return "Expansion Battery"
+    return "Main Battery"
+
+
+def _apply_main_pack_legacy_keys(data: dict[str, Any]) -> None:
+    """Keep the pre-pack entity keys fed by the main pack's dedicated telemetry."""
+    if "bms_pack0_soc" in data:
+        data["bms_batt_soc"] = data["bms_pack0_soc"]
+    if "bms_pack0_soh" in data:
+        data["cms_batt_soh"] = data["bms_pack0_soh"]
+
+
+def _create_pack_sensors(
+    client: EcoflowApiClient,
+    device: River3,
+    pack_num: int,
+    pack_type_hint: str | None = None,
+) -> list[SensorEntity]:
+    """Create sensor entities for a battery pack with appropriate names.
+
+    Args:
+        client: EcoFlow API client
+        device: River3 device instance
+        pack_num: Pack number (0, 1, 2, etc.)
+        pack_type_hint: Override detected pack type (for testing)
+
+    Returns:
+        List of sensor entities for this pack
+    """
+    if pack_num == 0:
+        # Main battery - always present
+        return [
+            LevelSensorEntity(client, device, "bms_pack0_soc", const.MAIN_BATTERY_LEVEL)
+            .attr("bms_pack0_design_cap", const.ATTR_DESIGN_CAPACITY, 0)
+            .attr("bms_pack0_full_cap", const.ATTR_FULL_CAPACITY, 0)
+            .attr("bms_pack0_remain_cap", const.ATTR_REMAIN_CAPACITY, 0),
+            CapacitySensorEntity(client, device, "bms_pack0_design_cap", const.MAIN_DESIGN_CAPACITY, False),
+            CapacitySensorEntity(client, device, "bms_pack0_full_cap", const.MAIN_FULL_CAPACITY, False),
+            CapacitySensorEntity(client, device, "bms_pack0_remain_cap", const.MAIN_REMAIN_CAPACITY, False),
+            StateOfHealthSensorEntity(client, device, "bms_pack0_soh", const.SOH),
+            CyclesSensorEntity(client, device, "bms_pack0_cycles", const.CYCLES),
+            TempSensorEntity(client, device, "bms_pack0_temp", const.BATTERY_TEMP, False, True)
+            .attr("bms_pack0_min_cell_temp", const.ATTR_MIN_CELL_TEMP, 0)
+            .attr("bms_pack0_max_cell_temp", const.ATTR_MAX_CELL_TEMP, 0),
+            TempSensorEntity(client, device, "bms_pack0_min_cell_temp", const.MIN_CELL_TEMP, False),
+            TempSensorEntity(client, device, "bms_pack0_max_cell_temp", const.MAX_CELL_TEMP, False),
+            MilliVoltSensorEntity(client, device, "bms_pack0_vol", const.BATTERY_VOLT, False)
+            .attr("bms_pack0_min_cell_vol", const.ATTR_MIN_CELL_VOLT, 0)
+            .attr("bms_pack0_max_cell_vol", const.ATTR_MAX_CELL_VOLT, 0),
+            MilliVoltSensorEntity(client, device, "bms_pack0_min_cell_vol", const.MIN_CELL_VOLT, False),
+            MilliVoltSensorEntity(client, device, "bms_pack0_max_cell_vol", const.MAX_CELL_VOLT, False),
+        ]
+
+    # For packs 1+, generate names based on device type
+    # Start with generic/slave defaults, will be overridden based on actual device type
+    if pack_num == 1:
+        level_const = "Secondary Battery Level"  # Generic name, will be overridden at runtime
+        soh_const = "Secondary Battery State of Health"
+        cycles_const = "Secondary Battery Cycles"
+        temp_const = "Secondary Battery Temperature"
+        volt_const = "Secondary Battery Voltage"
+        des_cap_const = "Secondary Battery Design Capacity"
+        full_cap_const = "Secondary Battery Full Capacity"
+        remain_cap_const = "Secondary Battery Remain Capacity"
+        min_cell_temp_const = "Secondary Battery Min Cell Temperature"
+        max_cell_temp_const = "Secondary Battery Max Cell Temperature"
+        min_cell_volt_const = "Secondary Battery Min Cell Voltage"
+        max_cell_volt_const = "Secondary Battery Max Cell Voltage"
+    else:
+        level_const = f"Battery Pack {pack_num} Level"
+        soh_const = f"Battery Pack {pack_num} State of Health"
+        cycles_const = f"Battery Pack {pack_num} Cycles"
+        temp_const = f"Battery Pack {pack_num} Temperature"
+        volt_const = f"Battery Pack {pack_num} Voltage"
+        des_cap_const = f"Battery Pack {pack_num} Design Capacity"
+        full_cap_const = f"Battery Pack {pack_num} Full Capacity"
+        remain_cap_const = f"Battery Pack {pack_num} Remain Capacity"
+        min_cell_temp_const = f"Battery Pack {pack_num} Min Cell Temperature"
+        max_cell_temp_const = f"Battery Pack {pack_num} Max Cell Temperature"
+        min_cell_volt_const = f"Battery Pack {pack_num} Min Cell Voltage"
+        max_cell_volt_const = f"Battery Pack {pack_num} Max Cell Voltage"
+
+    return [
+        LevelSensorEntity(
+            client, device, f"bms_pack{pack_num}_soc",
+            level_const, False, True
+        )
+        .attr(f"bms_pack{pack_num}_design_cap", const.ATTR_DESIGN_CAPACITY, 0)
+        .attr(f"bms_pack{pack_num}_full_cap", const.ATTR_FULL_CAPACITY, 0)
+        .attr(f"bms_pack{pack_num}_remain_cap", const.ATTR_REMAIN_CAPACITY, 0),
+        CapacitySensorEntity(
+            client, device, f"bms_pack{pack_num}_design_cap",
+            des_cap_const, False
+        ),
+        CapacitySensorEntity(
+            client, device, f"bms_pack{pack_num}_full_cap",
+            full_cap_const, False
+        ),
+        CapacitySensorEntity(
+            client, device, f"bms_pack{pack_num}_remain_cap",
+            remain_cap_const, False
+        ),
+        StateOfHealthSensorEntity(client, device, f"bms_pack{pack_num}_soh", soh_const),
+        CyclesSensorEntity(client, device, f"bms_pack{pack_num}_cycles", cycles_const, False, True),
+        TempSensorEntity(client, device, f"bms_pack{pack_num}_temp", temp_const, False, True)
+        .attr(f"bms_pack{pack_num}_min_cell_temp", const.ATTR_MIN_CELL_TEMP, 0)
+        .attr(f"bms_pack{pack_num}_max_cell_temp", const.ATTR_MAX_CELL_TEMP, 0),
+        TempSensorEntity(
+            client, device, f"bms_pack{pack_num}_min_cell_temp",
+            min_cell_temp_const, False
+        ),
+        TempSensorEntity(
+            client, device, f"bms_pack{pack_num}_max_cell_temp",
+            max_cell_temp_const, False
+        ),
+        MilliVoltSensorEntity(client, device, f"bms_pack{pack_num}_vol", volt_const, False)
+        .attr(f"bms_pack{pack_num}_min_cell_vol", const.ATTR_MIN_CELL_VOLT, 0)
+        .attr(f"bms_pack{pack_num}_max_cell_vol", const.ATTR_MAX_CELL_VOLT, 0),
+        MilliVoltSensorEntity(
+            client, device, f"bms_pack{pack_num}_min_cell_vol",
+            min_cell_volt_const, False
+        ),
+        MilliVoltSensorEntity(
+            client, device, f"bms_pack{pack_num}_max_cell_vol",
+            max_cell_volt_const, False
+        ),
+    ]
 
 
 class River3CommandMessage(PrivateAPIMessageProtocol):
@@ -196,21 +354,65 @@ class River3(BaseInternalDevice):
 
     _reports_bms_soh: bool = False
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._detected_pack_types: dict[int, str] = {}
+        self._pack1_entities: list[SensorEntity] = []
+
+    def _update_pack1_entity_names(self, pack_type: str) -> None:
+        """Update pack1 entity display names based on detected device type."""
+        if not self._pack1_entities:
+            return
+
+        # Map device type to name prefixes
+        prefixes = {
+            PackType.EXPANSION: "Expansion Battery",
+            PackType.RAPID_POWER_BANK: "Rapid Power Bank",
+        }
+        prefix = prefixes.get(pack_type, "Secondary Battery")
+
+        # Name mappings from generic names to device-specific names
+        name_updates = {
+            "Secondary Battery Level": f"{prefix} Level",
+            "Secondary Battery State of Health": f"{prefix} State of Health",
+            "Secondary Battery Cycles": f"{prefix} Cycles",
+            "Secondary Battery Temperature": f"{prefix} Temperature",
+            "Secondary Battery Voltage": f"{prefix} Voltage",
+            "Secondary Battery Design Capacity": f"{prefix} Design Capacity",
+            "Secondary Battery Full Capacity": f"{prefix} Full Capacity",
+            "Secondary Battery Remain Capacity": f"{prefix} Remain Capacity",
+            "Secondary Battery Min Cell Temperature": f"{prefix} Min Cell Temperature",
+            "Secondary Battery Max Cell Temperature": f"{prefix} Max Cell Temperature",
+            "Secondary Battery Min Cell Voltage": f"{prefix} Min Cell Voltage",
+            "Secondary Battery Max Cell Voltage": f"{prefix} Max Cell Voltage",
+        }
+
+        for entity in self._pack1_entities:
+            if hasattr(entity, "_attr_name") and entity._attr_name in name_updates:
+                entity._attr_name = name_updates[entity._attr_name]
+                if getattr(entity, "hass", None) is not None:
+                    entity.schedule_update_ha_state()
+
     @staticmethod
     def default_charging_power_step() -> int:
         return 50
 
     @override
     def sensors(self, client: EcoflowApiClient) -> list[SensorEntity]:
+        self._pack1_entities = _create_pack_sensors(client, self, 1)
         return [
+            # bms_design_cap/bms_full_cap/bms_remain_cap (DisplayPropertyUpload /
+            # RuntimePropertyUpload) never populate on real hardware; the equivalent
+            # BMSHeartBeatReport fields for the main pack (num=0), exposed under
+            # bms_pack0_*, do.
             LevelSensorEntity(client, self, "bms_batt_soc", const.MAIN_BATTERY_LEVEL)
-            .attr("bms_design_cap", const.ATTR_DESIGN_CAPACITY, 0)
-            .attr("bms_full_cap", const.ATTR_FULL_CAPACITY, 0)
-            .attr("bms_remain_cap", const.ATTR_REMAIN_CAPACITY, 0),
-            CapacitySensorEntity(client, self, "bms_design_cap", const.MAIN_DESIGN_CAPACITY, False),
-            CapacitySensorEntity(client, self, "bms_full_cap", const.MAIN_FULL_CAPACITY, False),
-            CapacitySensorEntity(client, self, "bms_remain_cap", const.MAIN_REMAIN_CAPACITY, False),
-            StateOfHealthSensorEntity(client, self, "bms_batt_soh", const.SOH),
+            .attr("bms_pack0_design_cap", const.ATTR_DESIGN_CAPACITY, 0)
+            .attr("bms_pack0_full_cap", const.ATTR_FULL_CAPACITY, 0)
+            .attr("bms_pack0_remain_cap", const.ATTR_REMAIN_CAPACITY, 0),
+            CapacitySensorEntity(client, self, "bms_pack0_design_cap", const.MAIN_DESIGN_CAPACITY, False),
+            CapacitySensorEntity(client, self, "bms_pack0_full_cap", const.MAIN_FULL_CAPACITY, False),
+            CapacitySensorEntity(client, self, "bms_pack0_remain_cap", const.MAIN_REMAIN_CAPACITY, False),
+            StateOfHealthSensorEntity(client, self, "cms_batt_soh", const.SOH),
             LevelSensorEntity(client, self, "cms_batt_soc", const.COMBINED_BATTERY_LEVEL),
             River3ChargingStateSensorEntity(client, self, "bms_chg_dsg_state", const.BATTERY_CHARGING_STATE),
             InWattsSensorEntity(client, self, "pow_in_sum_w", const.TOTAL_IN_POWER).with_energy(),
@@ -233,38 +435,28 @@ class River3(BaseInternalDevice):
                 "bms_max_cell_temp", const.ATTR_MAX_CELL_TEMP, 0
             ),
             TempSensorEntity(client, self, "bms_max_cell_temp", const.MAX_CELL_TEMP, False),
-            VoltSensorEntity(client, self, "bms_batt_vol", const.BATTERY_VOLT, False)
-            .attr("bms_min_cell_vol", const.ATTR_MIN_CELL_VOLT, 0)
-            .attr("bms_max_cell_vol", const.ATTR_MAX_CELL_VOLT, 0),
-            MilliVoltSensorEntity(client, self, "bms_min_cell_vol", const.MIN_CELL_VOLT, False),
-            MilliVoltSensorEntity(client, self, "bms_max_cell_vol", const.MAX_CELL_VOLT, False),
-            CyclesSensorEntity(client, self, "cycles", const.CYCLES),
+            # bms_batt_vol/bms_min_cell_vol/bms_max_cell_vol never populate either;
+            # same fix, same reason - read the main pack's BMSHeartBeatReport data
+            # instead. bms_pack0_vol is millivolts (like the slave pack's), hence
+            # MilliVoltSensorEntity rather than a Volts-scale sensor.
+            MilliVoltSensorEntity(client, self, "bms_pack0_vol", const.BATTERY_VOLT, False)
+            .attr("bms_pack0_min_cell_vol", const.ATTR_MIN_CELL_VOLT, 0)
+            .attr("bms_pack0_max_cell_vol", const.ATTR_MAX_CELL_VOLT, 0),
+            MilliVoltSensorEntity(client, self, "bms_pack0_min_cell_vol", const.MIN_CELL_VOLT, False),
+            MilliVoltSensorEntity(client, self, "bms_pack0_max_cell_vol", const.MAX_CELL_VOLT, False),
+            CyclesSensorEntity(client, self, "bms_pack0_cycles", const.CYCLES),
             OutEnergySensorEntity(client, self, "ac_out_energy", "AC Output Energy"),
             InEnergySensorEntity(client, self, "ac_in_energy", "AC Input Energy"),
             InEnergySolarSensorEntity(client, self, "pv_in_energy", const.SOLAR_IN_ENERGY),
             OutEnergySensorEntity(client, self, "dc12v_out_energy", "DC 12V Output Energy", False),
             OutEnergySensorEntity(client, self, "typec_out_energy", "Type-C Output Energy", False),
             OutEnergySensorEntity(client, self, "usba_out_energy", "USB-A Output Energy", False),
-            StateOfHealthSensorEntity(client, self, "calendar_soh", const.CALENDAR_SOH),
-            StateOfHealthSensorEntity(client, self, "cycle_soh", const.CYCLE_SOH),
-            MilliVoltSensorEntity(client, self, "min_cell_vol", const.CELL_VOLT_MIN),
-            MilliVoltSensorEntity(client, self, "max_cell_vol", const.CELL_VOLT_MAX),
-            MilliVoltSensorEntity(client, self, "max_vol_diff", const.CELL_VOLT_DIFF),
-            MilliVoltSensorEntity(client, self, "msg32_2_1_cms_batt_vol_mv", const.BATTERY_PACK_VOLT, False),
-            OutVoltSensorEntity(client, self, "plug_in_info_ac_out_vol", const.AC_OUT_VOLT),
-            FrequencySensorEntity(client, self, "ac_out_freq", const.AC_OUT_FREQ),
-            WattsSensorEntity(client, self, "plug_in_info_ac_out_dsg_pow_max", const.AC_OUT_POWER_LIMIT, False),
-            WattsSensorEntity(client, self, "silence_chg_watt", const.QUIET_CHARGING_POWER, False),
-            TempSensorEntity(client, self, "max_env_temp", const.AMBIENT_TEMPERATURE),
-            TempSensorEntity(client, self, "bms_max_mos_temp", const.BMS_MOSFET_TEMP, False),
-            FanSensorEntity(client, self, "pcs_fan_level", const.FAN_LEVEL),
-            CapacitySensorEntity(client, self, "full_cap", const.BATTERY_FULL_CAPACITY, False),
-            CapacitySensorEntity(client, self, "remain_cap", const.BATTERY_REMAIN_CAPACITY, False),
-            MiscSensorEntity(client, self, "all_err_code", const.ERROR_CODE)
-            .attr("bms_err_code", "BMS Error Code", 0)
-            .attr("pd_err_code", "PD Error Code", 0)
-            .attr("llc_inv_err_code", "Inverter Error Code", 0)
-            .attr("mppt_err_code", "MPPT Error Code", 0),
+            # River 3 Plus secondary pack (expansion battery or Rapid Power Bank)
+            # Labeled as "Extra Battery" for expansion or shown separately for Rapid Power Bank
+            # in the EcoFlow app (BMSHeartBeatReport num=1; num=0 is the built-in main pack).
+            # Stays unavailable on units without one; auto-enables itself once real data arrives.
+            # Device type detection happens at runtime and is logged when data arrives.
+            *self._pack1_entities,
             QuotaStatusSensorEntity(client, self),
         ]
 
@@ -428,10 +620,13 @@ class River3(BaseInternalDevice):
                 client,
                 self,
                 "led_mode",
-                const.LED_MODE,
-                const.LED_MODE_OPTIONS,
+                const.LIGHT_MODE,
+                const.LIGHT_MODE_OPTIONS,
                 lambda value: _create_river3_proto_command("cfg_led_mode", int(value), device.device_data.sn),
-            ),
+            )
+            # It's a light, not a set-and-forget setting like the other selects
+            # here - surface it under Controls rather than Configuration.
+            .with_category(None),
         ]
 
     def _decode_all_headers(self, raw_data: bytes) -> dict[str, Any]:
@@ -489,6 +684,10 @@ class River3(BaseInternalDevice):
         try:
             merged = self._decode_all_headers(raw_data)
             if not merged:
+                # raw_data is always protobuf for River 3, never JSON - the
+                # generic BaseDevice JSON fallback is guaranteed to fail on it
+                # (it'll decode-as-utf8/json.loads and blow up), so don't try.
+                _LOGGER.debug("[River3] No recognized fields decoded from message; dropping it.")
                 return {}
 
             # River 3 firmware doesn't send cfg_ac_out_open directly. The
@@ -509,6 +708,7 @@ class River3(BaseInternalDevice):
                         1 if merged["output_power_off_memory"] else 0
                     )
 
+            _apply_main_pack_legacy_keys(merged)
             # Some RIVER 3 units never send bms_batt_soh and report the
             # battery's state of health only as cms_batt_soh (issue #936).
             # Fill the SOH sensor from it until the device has shown that it
@@ -522,7 +722,7 @@ class River3(BaseInternalDevice):
             return {"params": flat, "all_fields": merged}
         except Exception as e:
             _LOGGER.debug(f"[River3] Data processing failed: {e}")
-            return super()._prepare_data(raw_data)
+            return {}
 
     def _perform_xor_decode(self, pdata: bytes, header_info: dict[str, Any]) -> bytes:
         """Perform XOR decoding if required by header info."""
@@ -597,7 +797,29 @@ class River3(BaseInternalDevice):
                 try:
                     msg_bms_heartbeat = ef_river3_pb2.River3BMSHeartBeatReport()
                     msg_bms_heartbeat.ParseFromString(pdata)
-                    return self._protobuf_to_dict(msg_bms_heartbeat)
+                    result = self._protobuf_to_dict(msg_bms_heartbeat)
+                    # River 3 Plus can report a second (expansion) battery pack over
+                    # this same message type, distinguished only by "num". The
+                    # unprefixed keys are left as-is (always the most recently seen
+                    # pack, same as before) and every pack is additionally exposed
+                    # under its own "bms_pack{num}_" namespace so a second pack's
+                    # readings don't silently overwrite the first's.
+                    pack_num = result.get("num")
+                    if pack_num is not None:
+                        # Detect pack type (Main, Expansion, or Rapid Power Bank)
+                        pack_type = _identify_pack_type(result)
+                        prev_type = self._detected_pack_types.get(pack_num)
+                        if prev_type != pack_type:
+                            self._detected_pack_types[pack_num] = pack_type
+                            _LOGGER.debug(
+                                f"[River3] Detected pack {pack_num} as {_get_pack_display_name(pack_type)} "
+                                f"(sn={result.get('bms_sn')})"
+                            )
+                            # Update entity names for pack 1 based on detected type
+                            if pack_num == 1:
+                                self._update_pack1_entity_names(pack_type)
+                        result.update({f"bms_pack{pack_num}_{k}": v for k, v in result.items()})
+                    return result
                 except Exception as e:
                     _LOGGER.debug(f"Failed to decode as BMSHeartBeatReport (cmdFunc={cmd_func}, cmdId={cmd_id}): {e}")
                     return {}
@@ -612,6 +834,12 @@ class River3(BaseInternalDevice):
             except Exception as e:
                 _LOGGER.debug("Failed to decode as fallback BMSHeartBeatReport: %s", e)
 
+            _LOGGER.debug(
+                "[River3] Unhandled message type: cmd_func=%s, cmd_id=%s, pdata_len=%d",
+                cmd_func,
+                cmd_id,
+                len(pdata),
+            )
             return {}
         except Exception as e:
             _LOGGER.debug(f"Message decode error for cmdFunc={cmd_func}, cmdId={cmd_id}: {e}")
