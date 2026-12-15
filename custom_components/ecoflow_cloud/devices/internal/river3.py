@@ -167,6 +167,50 @@ BMS_HEARTBEAT_COMMANDS: set[tuple[int, int]] = {
 }
 
 
+def _key_by_pack(heartbeat: dict[str, Any]) -> dict[str, Any]:
+    """Namespace a BMS heartbeat by its pack number.
+
+    The main pack (num 0) and an extra battery (EB300/EB600 on a RIVER 3 Plus,
+    num 1) both report a River3BMSHeartBeatReport with the same field names.
+    The main pack keeps the bare keys the existing entities read; any other pack
+    gets ``bms_slave{num}_`` keys, so the extra battery no longer overwrites the
+    main pack's values every other message.
+    """
+    num = heartbeat.get("num", 0)
+    if not num:
+        return heartbeat
+    return {f"bms_slave{num}_{key}": value for key, value in heartbeat.items()}
+
+
+def _slave_pack_sensors(client: EcoflowApiClient, device: BaseInternalDevice, num: int) -> list[SensorEntity]:
+    """Sensors of extra battery ``num``: disabled until that pack reports."""
+    prefix = f"bms_slave{num}_"
+    return [
+        LevelSensorEntity(client, device, prefix + "soc", const.SLAVE_N_BATTERY_LEVEL % num, False, True)
+        .attr(prefix + "design_cap", const.ATTR_DESIGN_CAPACITY, 0)
+        .attr(prefix + "full_cap", const.ATTR_FULL_CAPACITY, 0)
+        .attr(prefix + "remain_cap", const.ATTR_REMAIN_CAPACITY, 0),
+        LevelSensorEntity(client, device, prefix + "f32_show_soc", const.SLAVE_N_BATTERY_LEVEL_F32 % num, False),
+        CapacitySensorEntity(client, device, prefix + "design_cap", const.SLAVE_N_DESIGN_CAPACITY % num, False),
+        CapacitySensorEntity(client, device, prefix + "full_cap", const.SLAVE_N_FULL_CAPACITY % num, False),
+        CapacitySensorEntity(client, device, prefix + "remain_cap", const.SLAVE_N_REMAIN_CAPACITY % num, False),
+        StateOfHealthSensorEntity(client, device, prefix + "soh", const.SLAVE_N_SOH % num, False, True),
+        TempSensorEntity(client, device, prefix + "temp", const.SLAVE_N_BATTERY_TEMP % num, False, True)
+        .attr(prefix + "min_cell_temp", const.ATTR_MIN_CELL_TEMP, 0)
+        .attr(prefix + "max_cell_temp", const.ATTR_MAX_CELL_TEMP, 0),
+        TempSensorEntity(client, device, prefix + "min_cell_temp", const.SLAVE_N_MIN_CELL_TEMP % num, False),
+        TempSensorEntity(client, device, prefix + "max_cell_temp", const.SLAVE_N_MAX_CELL_TEMP % num, False),
+        MilliVoltSensorEntity(client, device, prefix + "vol", const.SLAVE_N_BATTERY_VOLT % num, False)
+        .attr(prefix + "min_cell_vol", const.ATTR_MIN_CELL_VOLT, 0)
+        .attr(prefix + "max_cell_vol", const.ATTR_MAX_CELL_VOLT, 0),
+        MilliVoltSensorEntity(client, device, prefix + "min_cell_vol", const.SLAVE_N_MIN_CELL_VOLT % num, False),
+        MilliVoltSensorEntity(client, device, prefix + "max_cell_vol", const.SLAVE_N_MAX_CELL_VOLT % num, False),
+        CyclesSensorEntity(client, device, prefix + "cycles", const.SLAVE_N_CYCLES % num, False, True),
+        InWattsSensorEntity(client, device, prefix + "input_watts", const.SLAVE_N_IN_POWER % num, False, True),
+        OutWattsSensorEntity(client, device, prefix + "output_watts", const.SLAVE_N_OUT_POWER % num, False, True),
+    ]
+
+
 class River3ChargingStateSensorEntity(BaseSensorEntity):
     """Sensor for battery charging state."""
 
@@ -222,6 +266,7 @@ class River3(BaseInternalDevice):
             InVoltSensorEntity(client, self, "plug_in_info_ac_in_vol", const.AC_IN_VOLT),
             OutWattsSensorEntity(client, self, "pow_get_12v", const.DC_OUT_POWER),
             OutWattsAbsSensorEntity(client, self, "pow_get_typec1", const.TYPEC_1_OUT_POWER),
+            OutWattsAbsSensorEntity(client, self, "pow_get_typec2", const.TYPEC_2_OUT_POWER, False, True),
             OutWattsAbsSensorEntity(client, self, "pow_get_qcusb1", const.USB_QC_1_OUT_POWER),
             OutWattsAbsSensorEntity(client, self, "pow_get_qcusb2", const.USB_QC_2_OUT_POWER),
             RemainSensorEntity(client, self, "bms_chg_rem_time", const.CHARGE_REMAINING_TIME),
@@ -266,6 +311,8 @@ class River3(BaseInternalDevice):
             .attr("llc_inv_err_code", "Inverter Error Code", 0)
             .attr("mppt_err_code", "MPPT Error Code", 0),
             QuotaStatusSensorEntity(client, self),
+            # RIVER 3 Plus extra battery (EB300/EB600), reported as BMS pack num 1
+            *_slave_pack_sensors(client, self, 1),
         ]
 
     @override
@@ -597,7 +644,7 @@ class River3(BaseInternalDevice):
                 try:
                     msg_bms_heartbeat = ef_river3_pb2.River3BMSHeartBeatReport()
                     msg_bms_heartbeat.ParseFromString(pdata)
-                    return self._protobuf_to_dict(msg_bms_heartbeat)
+                    return _key_by_pack(self._protobuf_to_dict(msg_bms_heartbeat))
                 except Exception as e:
                     _LOGGER.debug(f"Failed to decode as BMSHeartBeatReport (cmdFunc={cmd_func}, cmdId={cmd_id}): {e}")
                     return {}
@@ -608,7 +655,7 @@ class River3(BaseInternalDevice):
                 msg_bms_heartbeat.ParseFromString(pdata)
                 result = self._protobuf_to_dict(msg_bms_heartbeat)
                 if "cycles" in result or "accu_chg_energy" in result or "accu_dsg_energy" in result:
-                    return result
+                    return _key_by_pack(result)
             except Exception as e:
                 _LOGGER.debug("Failed to decode as fallback BMSHeartBeatReport: %s", e)
 
