@@ -17,6 +17,7 @@
 - AC In Volts (`plug_in_info_ac_in_vol`)
 - DC Out Power (`pow_get_12v`)
 - Type-C (1) Out Power (`pow_get_typec1`)
+- Type-C (2) Out Power (`pow_get_typec2`)   _(auto)_
 - USB QC (1) Out Power (`pow_get_qcusb1`)
 - USB QC (2) Out Power (`pow_get_qcusb2`)
 - Charge Remaining Time (`bms_chg_rem_time`)
@@ -53,6 +54,21 @@
 - Battery Remaining Capacity (`remain_cap`)   _(disabled)_
 - Error Code (`all_err_code`)
 - Status
+- Slave 1 Battery Level (`bms_slave1_soc`)   _(auto)_
+- Slave 1 Battery Level (Precise) (`bms_slave1_f32_show_soc`)   _(disabled)_
+- Slave 1 Design Capacity (`bms_slave1_design_cap`)   _(disabled)_
+- Slave 1 Full Capacity (`bms_slave1_full_cap`)   _(disabled)_
+- Slave 1 Remain Capacity (`bms_slave1_remain_cap`)   _(disabled)_
+- Slave 1 State of Health (`bms_slave1_soh`)   _(auto)_
+- Slave 1 Battery Temperature (`bms_slave1_temp`)   _(auto)_
+- Slave 1 Min Cell Temperature (`bms_slave1_min_cell_temp`)   _(disabled)_
+- Slave 1 Max Cell Temperature (`bms_slave1_max_cell_temp`)   _(disabled)_
+- Slave 1 Battery Volts (`bms_slave1_vol`)   _(disabled)_
+- Slave 1 Min Cell Volts (`bms_slave1_min_cell_vol`)   _(disabled)_
+- Slave 1 Max Cell Volts (`bms_slave1_max_cell_vol`)   _(disabled)_
+- Slave 1 Cycles (`bms_slave1_cycles`)   _(auto)_
+- Slave 1 In Power (`bms_slave1_input_watts`)   _(auto)_
+- Slave 1 Out Power (`bms_slave1_output_watts`)   _(auto)_
 
 *Switches*
 - Beeper (`en_beep` -> `{"River3SendHeaderMsg": {"msg": [{"pdata": {"River3SetCommand": {"en_beep": 1}}, "src": 32, "dest": 2, "d_src": 1, "d_dest": 1, "cmd_func": 254, "cmd_id": 17, "data_len": 2, "need_ack": 1, "product_id": 1, "version": 19, "payload_ver": 1, "device_sn": "SN"}]}}`)

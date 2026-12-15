@@ -588,7 +588,7 @@
 
 </p></details>
 
-<details><summary> RIVER_3 <i>(sensors: 52, switches: 6, sliders: 4, selects: 6)</i> </summary>
+<details><summary> RIVER_3 <i>(sensors: 68, switches: 6, sliders: 4, selects: 6)</i> </summary>
 <p>
 
 *Sensors*
@@ -608,6 +608,7 @@
 - AC In Volts
 - DC Out Power
 - Type-C (1) Out Power
+- Type-C (2) Out Power  _(auto)_
 - USB QC (1) Out Power
 - USB QC (2) Out Power
 - Charge Remaining Time
@@ -644,6 +645,21 @@
 - Battery Remaining Capacity  _(disabled)_
 - Error Code
 - Status
+- Slave 1 Battery Level  _(auto)_
+- Slave 1 Battery Level (Precise)  _(disabled)_
+- Slave 1 Design Capacity  _(disabled)_
+- Slave 1 Full Capacity  _(disabled)_
+- Slave 1 Remain Capacity  _(disabled)_
+- Slave 1 State of Health  _(auto)_
+- Slave 1 Battery Temperature  _(auto)_
+- Slave 1 Min Cell Temperature  _(disabled)_
+- Slave 1 Max Cell Temperature  _(disabled)_
+- Slave 1 Battery Volts  _(disabled)_
+- Slave 1 Min Cell Volts  _(disabled)_
+- Slave 1 Max Cell Volts  _(disabled)_
+- Slave 1 Cycles  _(auto)_
+- Slave 1 In Power  _(auto)_
+- Slave 1 Out Power  _(auto)_
 
 *Switches*
 - Beeper
@@ -669,7 +685,7 @@
 
 </p></details>
 
-<details><summary> RIVER_3_PLUS <i>(sensors: 52, switches: 6, sliders: 4, selects: 6)</i> </summary>
+<details><summary> RIVER_3_PLUS <i>(sensors: 68, switches: 6, sliders: 4, selects: 6)</i> </summary>
 <p>
 
 *Sensors*
@@ -689,6 +705,7 @@
 - AC In Volts
 - DC Out Power
 - Type-C (1) Out Power
+- Type-C (2) Out Power  _(auto)_
 - USB QC (1) Out Power
 - USB QC (2) Out Power
 - Charge Remaining Time
@@ -725,6 +742,21 @@
 - Battery Remaining Capacity  _(disabled)_
 - Error Code
 - Status
+- Slave 1 Battery Level  _(auto)_
+- Slave 1 Battery Level (Precise)  _(disabled)_
+- Slave 1 Design Capacity  _(disabled)_
+- Slave 1 Full Capacity  _(disabled)_
+- Slave 1 Remain Capacity  _(disabled)_
+- Slave 1 State of Health  _(auto)_
+- Slave 1 Battery Temperature  _(auto)_
+- Slave 1 Min Cell Temperature  _(disabled)_
+- Slave 1 Max Cell Temperature  _(disabled)_
+- Slave 1 Battery Volts  _(disabled)_
+- Slave 1 Min Cell Volts  _(disabled)_
+- Slave 1 Max Cell Volts  _(disabled)_
+- Slave 1 Cycles  _(auto)_
+- Slave 1 In Power  _(auto)_
+- Slave 1 Out Power  _(auto)_
 
 *Switches*
 - Beeper
