@@ -30,7 +30,8 @@ Customize, which the inherited AC Charging Power command already does (it
 sends ``plug_in_info_ac_in_chg_mode = 0`` with the wattage). Picking Quiet
 charging or Optimized battery charging sets the power to 100 W or 300 W; the
 device does not do that by itself, so the mode command here sends the matching
-wattage in the same SET message. Customize keeps the current wattage.
+wattage in the same SET message. Customize sends the mode alone, so the device
+keeps its wattage.
 
 The DELTA 3 Grid Bypass switch has no counterpart in the app and the device
 never reports ``ban_bypass_en``, so it is dropped. The app has two settings the
@@ -104,7 +105,7 @@ AC_CHARGE_MODE_OPTIONS = {
     "Quiet charging": 2,
 }
 
-# AC charging power the app sets along with each mode; None keeps the current one.
+# AC charging power the app sets along with each mode; None sends the mode alone.
 AC_CHARGE_MODE_POWER: dict[int, int | None] = {0: None, 1: 300, 2: 100}
 
 AC_CHARGING_POWER_MIN = 50
@@ -122,11 +123,9 @@ CAR_INPUT_CURRENT_KEY = "car_in_amp_max"
 SCREEN_BRIGHTNESS_KEY = "lcd_light"
 
 
-def _create_ac_charge_mode_command(mode: int, params: dict[str, Any], device_sn: str) -> Delta3CommandMessage:
+def _create_ac_charge_mode_command(mode: int, device_sn: str) -> Delta3CommandMessage:
     """Set the AC charging mode and, as the app does, its charging power."""
     power = AC_CHARGE_MODE_POWER.get(mode)
-    if power is None:
-        power = params.get("plug_in_info_ac_in_chg_pow_max")
     command = _create_delta3_proto_command("plug_in_info_ac_in_chg_mode", mode, device_sn)
     # Only an unknown field name makes the builder return None.
     assert command is not None
@@ -307,9 +306,7 @@ class Delta3Air1000(Delta3):
             if isinstance(select, DictSelectEntity) and select.mqtt_key == "plug_in_info_ac_in_chg_mode":
                 select._options_dict = AC_CHARGE_MODE_OPTIONS
                 select._options = list(AC_CHARGE_MODE_OPTIONS)
-                select._command = lambda value, params: _create_ac_charge_mode_command(
-                    int(value), params, self.device_data.sn
-                )
+                select._command = lambda value: _create_ac_charge_mode_command(int(value), self.device_data.sn)
         selects.append(
             DictSelectEntity(
                 client,
