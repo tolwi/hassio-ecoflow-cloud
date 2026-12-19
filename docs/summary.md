@@ -324,6 +324,62 @@
 
 </p></details>
 
+<details><summary> DELTA_3_AIR_1000 <i>(sensors: 30, switches: 4, sliders: 4, selects: 5)</i> </summary>
+<p>
+
+*Sensors*
+- Main Battery Level
+- Main Design Capacity  _(disabled)_
+- Main Full Capacity  _(disabled)_
+- Main Remain Capacity  _(disabled)_
+- State of Health
+- Battery Level
+- Battery Charging State
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
+- Solar In Power
+- Solar In Current
+- AC In Power
+- AC Out Power
+- AC In Volts
+- AC Out Volts
+- Type-C Out Power
+- USB Out Power
+- Charge Remaining Time
+- Discharge Remaining Time
+- Remaining Time
+- PCS DC Temperature
+- PCS AC Temperature
+- Battery Temperature
+- Max Cell Temperature  _(disabled)_
+- Battery Volts  _(disabled)_
+- Min Cell Volts  _(disabled)_
+- Max Cell Volts  _(disabled)_
+- Cycles
+- Solar In Energy
+- Status
+
+*Switches*
+- AC Enabled
+- X-Boost Enabled
+- Output Port Memory
+- High-Sensitivity UPS Mode
+
+*Sliders (numbers)*
+- Max Charge Level
+- Min Discharge Level
+- AC Charging Power
+- Screen Brightness
+
+*Selects*
+- AC Charging Mode
+- Screen Timeout
+- Unit Timeout
+- AC Timeout
+- Car Input Current
+
+</p></details>
+
 <details><summary> DELTA_3_MAX_PLUS <i>(sensors: 32, switches: 8, sliders: 5, selects: 7)</i> </summary>
 <p>
 
