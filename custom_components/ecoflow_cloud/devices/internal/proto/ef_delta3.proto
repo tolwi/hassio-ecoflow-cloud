@@ -38,6 +38,7 @@ message Delta3DisplayPropertyUpload {
   optional uint32 errcode = 1;                          // Error code
   optional float pow_in_sum_w = 3;                      // Total input power (W)
   optional float pow_out_sum_w = 4;                     // Total output power (W)
+  optional uint32 lcd_light = 5;                        // Screen brightness (%)
   optional uint32 energy_backup_en = 7;                 // Backup reserve enabled (bool)
   optional uint32 energy_backup_start_soc = 8;          // Backup reserve SOC threshold (%)
   optional float pow_get_qcusb1 = 9;                    // USB QC1 output power (W)
@@ -151,8 +152,11 @@ message Delta3DisplayPropertyUpload {
   optional uint32 plug_in_info_dcp_err_code = 438;      // DCP error code
   optional uint32 plug_in_info_dcp2_err_code = 439;     // DCP2 error code
   optional uint32 plug_in_info_ac_in_chg_mode = 124;    // AC charging mode (0=custom watts, 1=auto, 2=silent)
+  optional Delta3PvDcChgSettingList pv_dc_chg_setting_list = 125; // Car charging current limits (DELTA 3 1000 Air)
   optional uint32 plug_in_info_ac_in_chg_hal_pow_max = 458; // AC input charge max power (W)
   optional uint32 backup_reverse_soc = 461;             // Backup reserve SOC (operating mode floor, %)
+  optional uint32 ups_grid_vol_min = 1678;              // Grid voltage below which the UPS takes over (V, DELTA 3 1000 Air)
+  optional uint32 ups_grid_vol_max = 1679;              // Grid voltage above which the UPS takes over (V, DELTA 3 1000 Air)
 }
 
 // Runtime Property Upload - cmdFunc=254, cmdId=22
@@ -246,7 +250,10 @@ message Delta3SetCommand {
     optional uint32 backup_reverse_soc = 102;             // Backup reserve SOC (%)
     optional Delta3CfgEnergyStrategyOperateMode energy_strategy_operate_mode = 106; // Energy strategy selection
     optional uint32 plug_in_info_ac_in_chg_mode = 125;    // AC charging mode (0=custom watts, 1=auto, 2=silent)
+    optional Delta3PvDcChgSetting cfg_pv_dc_chg_setting = 126; // Car charging current limit (DELTA 3 1000 Air)
     optional int32 output_power_off_memory = 141;         // AC always on enable (0/1)
+    optional uint32 cfg_ups_grid_vol_min = 603;           // Grid voltage below which the UPS takes over (V, DELTA 3 1000 Air)
+    optional uint32 cfg_ups_grid_vol_max = 604;           // Grid voltage above which the UPS takes over (V, DELTA 3 1000 Air)
 }
 
 // Set Reply - cmdFunc=254, cmdId=18
@@ -278,6 +285,18 @@ message Delta3SetReply {
     optional Delta3CfgEnergyStrategyOperateMode energy_strategy_operate_mode = 106; // Energy strategy selection
     optional uint32 plug_in_info_ac_in_chg_mode = 125;    // AC charging mode (0=custom watts, 1=auto, 2=silent)
     optional int32 output_power_off_memory = 141;         // AC always on state
+}
+
+// Car charging current limit. The app always sends 1 in fields 1 and 2;
+// their names are inferred.
+message Delta3PvDcChgSetting {
+  optional uint32 pv_plug_index = 1;                    // Input port
+  optional uint32 pv_chg_vol_spec = 2;                  // Voltage class of the input
+  optional uint32 pv_chg_amp_max = 3;                   // Max charge current (A)
+}
+
+message Delta3PvDcChgSettingList {
+  repeated Delta3PvDcChgSetting list_info = 1;
 }
 
 // Energy backup configuration
