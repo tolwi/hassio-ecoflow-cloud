@@ -6,7 +6,20 @@
 - Grid Power (`ocean_grid_pwr`)
 - Battery Pack Voltage (`bp_voltage_raw`)   _(disabled)_
 - Battery Packs Online (`bp_packs`)   _(disabled)_
-- Battery Pack Current (raw) (`bp_current_raw`)   _(disabled)_
+- Battery Pack Current (`bp_current_raw`)   _(disabled)_
+- Total Charge Energy (`bp_accu_chg_energy`)
+- Total Discharge Energy (`bp_accu_dsg_energy`)
+- Stored Energy (`cms_batt_store_energy`)
+- Full Energy (`cms_batt_full_energy`)   _(disabled)_
+- Cycles (`bp_cycles`)
+- State of Health (`bp_soh`)
+- Cycle State of Health (`bp_cycle_soh`)   _(disabled)_
+- Max Cell Volts (`bp_cell_max_vol`)   _(disabled)_
+- Min Cell Volts (`bp_cell_min_vol`)   _(disabled)_
+- Max Cell Temperature (`bp_max_cell_temp`)   _(disabled)_
+- Min Cell Temperature (`bp_min_cell_temp`)   _(disabled)_
+- Charge Remaining Time (`cms_chg_rem_time`)
+- Discharge Remaining Time (`cms_dsg_rem_time`)
 - Battery Power (`ocean_batt_pwr`)
 - PCS Phase A Voltage (`pcsA_voltage`)
 - PCS Phase A Current (`pcsA_current`)

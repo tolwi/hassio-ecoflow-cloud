@@ -140,15 +140,55 @@
 - Grid Power (`shp_grid_pwr`)
 - Grid Import Power (`ocean_grid_import_pwr`) (energy:  _[Device Name]_ Grid Import Energy)
 - Grid Export Power (`ocean_grid_export_pwr`) (energy:  _[Device Name]_ Grid Export Energy)
-- Grid Meter 964 (`grid_meter_964`)   _(disabled)_
-- Grid Meter 965 (`grid_meter_965`)   _(disabled)_
-- Grid Meter 966 (`grid_meter_966`)   _(disabled)_
-- Grid Meter 967 (`grid_meter_967`)   _(disabled)_
+- Grid L1 Reactive Power (`grid_meter_964`)   _(disabled)_
+- Grid L2 Reactive Power (`grid_meter_965`)   _(disabled)_
+- Grid L1 Apparent Power (`grid_meter_966`)   _(disabled)_
+- Grid L2 Apparent Power (`grid_meter_967`)   _(disabled)_
 
 *Binary sensors*
 - Grid (`shp_grid_sta`)
 - Grid Energized (`shp_grid_energized`)
 - EPS Mode (`shp_eps_mode`)   _(disabled)_
 - Storm Guard (`shp_storm_guard`)   _(disabled)_
+- Circuit 1 On (`ch_1_on`)   _(disabled)_
+- Circuit 2 On (`ch_2_on`)   _(disabled)_
+- Circuit 3 On (`ch_3_on`)   _(disabled)_
+- Circuit 4 On (`ch_4_on`)   _(disabled)_
+- Circuit 5 On (`ch_5_on`)   _(disabled)_
+- Circuit 6 On (`ch_6_on`)   _(disabled)_
+- Circuit 7 On (`ch_7_on`)   _(disabled)_
+- Circuit 8 On (`ch_8_on`)   _(disabled)_
+- Circuit 9 On (`ch_9_on`)   _(disabled)_
+- Circuit 10 On (`ch_10_on`)   _(disabled)_
+- Circuit 11 On (`ch_11_on`)   _(disabled)_
+- Circuit 12 On (`ch_12_on`)   _(disabled)_
+- Circuit 13 On (`ch_13_on`)   _(disabled)_
+- Circuit 14 On (`ch_14_on`)   _(disabled)_
+- Circuit 15 On (`ch_15_on`)   _(disabled)_
+- Circuit 16 On (`ch_16_on`)   _(disabled)_
+- Circuit 17 On (`ch_17_on`)   _(disabled)_
+- Circuit 18 On (`ch_18_on`)   _(disabled)_
+- Circuit 19 On (`ch_19_on`)   _(disabled)_
+- Circuit 20 On (`ch_20_on`)   _(disabled)_
+- Circuit 21 On (`ch_21_on`)   _(disabled)_
+- Circuit 22 On (`ch_22_on`)   _(disabled)_
+- Circuit 23 On (`ch_23_on`)   _(disabled)_
+- Circuit 24 On (`ch_24_on`)   _(disabled)_
+- Circuit 25 On (`ch_25_on`)   _(disabled)_
+- Circuit 26 On (`ch_26_on`)   _(disabled)_
+- Circuit 27 On (`ch_27_on`)   _(disabled)_
+- Circuit 28 On (`ch_28_on`)   _(disabled)_
+- Circuit 29 On (`ch_29_on`)   _(disabled)_
+- Circuit 30 On (`ch_30_on`)   _(disabled)_
+- Circuit 31 On (`ch_31_on`)   _(disabled)_
+- Circuit 32 On (`ch_32_on`)   _(disabled)_
+- Circuit 33 On (`ch_33_on`)   _(disabled)_
+- Circuit 34 On (`ch_34_on`)   _(disabled)_
+- Circuit 35 On (`ch_35_on`)   _(disabled)_
+- Circuit 36 On (`ch_36_on`)   _(disabled)_
+- Circuit 37 On (`ch_37_on`)   _(disabled)_
+- Circuit 38 On (`ch_38_on`)   _(disabled)_
+- Circuit 39 On (`ch_39_on`)   _(disabled)_
+- Circuit 40 On (`ch_40_on`)   _(disabled)_
 
 
