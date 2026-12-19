@@ -88,6 +88,13 @@ def _create_delta3_proto_command(field_name: str, value: int, device_sn: str, da
         _LOGGER.error("Unknown Delta3 set field: %s", field_name)
         return None
 
+    return _wrap_delta3_set_command(payload, device_sn, data_len)
+
+
+def _wrap_delta3_set_command(
+    payload: delta3_pb2.Delta3SetCommand, device_sn: str, data_len: int | None = None
+) -> Delta3CommandMessage:
+    """Wrap a set command in the header the Delta 3 expects."""
     pdata = payload.SerializeToString()
 
     packet = delta3_pb2.Delta3SendHeaderMsg()

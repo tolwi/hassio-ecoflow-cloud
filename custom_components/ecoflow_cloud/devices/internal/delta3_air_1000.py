@@ -35,8 +35,7 @@ keeps its wattage.
 
 The DELTA 3 Grid Bypass switch has no counterpart in the app and the device
 never reports ``ban_bypass_en``, so it is dropped. The app has two settings the
-DELTA 3 proto does not declare, decoded here from the raw DisplayPropertyUpload
-and set with hand-built payloads (both captured from the app):
+DELTA 3 does not have (both captured from the app):
 
 * High-sensitivity UPS mode narrows the grid voltage window outside which the
   device switches to battery: 190-260 V when on, 175-265 V when off. It is set
@@ -46,7 +45,7 @@ and set with hand-built payloads (both captured from the app):
   list of such entries (field 1), as the one with the same ``1: 1, 2: 1`` key.
 
 Screen brightness (0-100 %) is set with the declared ``lcd_light`` field and
-reported in DisplayPropertyUpload field 5, which the proto does not declare.
+reported in DisplayPropertyUpload field 5.
 """
 
 from typing import Any, override
@@ -57,12 +56,12 @@ from homeassistant.components.sensor import SensorEntity
 from homeassistant.components.switch import SwitchEntity
 
 from custom_components.ecoflow_cloud.api import EcoflowApiClient
-from custom_components.ecoflow_cloud.api.message import Message
 from custom_components.ecoflow_cloud.devices import const
 from custom_components.ecoflow_cloud.devices.internal.delta3 import (
     Delta3,
     Delta3CommandMessage,
     _create_delta3_proto_command,
+    _wrap_delta3_set_command,
 )
 from custom_components.ecoflow_cloud.devices.internal.proto import ef_delta3_pb2 as delta3_pb2
 from custom_components.ecoflow_cloud.number import BrightnessLevelEntity
@@ -117,7 +116,7 @@ UPS_NORMAL_VOLTS = (175, 265)
 
 CAR_INPUT_CURRENT_OPTIONS = {f"{amps}A": amps for amps in range(4, 9)}
 
-# Keys derived from fields the DELTA 3 proto does not declare.
+# Keys of the entities only the Air has. Their unique ids are built from them.
 UPS_HIGH_SENSITIVITY_KEY = "ups_high_sensitivity"
 CAR_INPUT_CURRENT_KEY = "car_in_amp_max"
 SCREEN_BRIGHTNESS_KEY = "lcd_light"
@@ -125,123 +124,32 @@ SCREEN_BRIGHTNESS_KEY = "lcd_light"
 
 def _create_ac_charge_mode_command(mode: int, device_sn: str) -> Delta3CommandMessage:
     """Set the AC charging mode and, as the app does, its charging power."""
+    payload = delta3_pb2.Delta3SetCommand(plug_in_info_ac_in_chg_mode=mode)
     power = AC_CHARGE_MODE_POWER.get(mode)
-    command = _create_delta3_proto_command("plug_in_info_ac_in_chg_mode", mode, device_sn)
-    # Only an unknown field name makes the builder return None.
-    assert command is not None
-    if power is None:
-        return command
-    # Field 54 is serialized before field 125, the byte order the app sends.
-    command._payload.plug_in_info_ac_in_chg_pow_max = int(power)
-    pdata = command._payload.SerializeToString()
-    message = command._packet.msg[0]
-    message.pdata = pdata
-    message.data_len = len(pdata)
-    return command
-
-
-def _encode_varint(value: int) -> bytes:
-    out = bytearray()
-    while True:
-        byte = value & 0x7F
-        value >>= 7
-        if value:
-            out.append(byte | 0x80)
-        else:
-            out.append(byte)
-            return bytes(out)
-
-
-def _decode_varint(data: bytes, pos: int) -> tuple[int, int]:
-    result = shift = 0
-    while True:
-        byte = data[pos]
-        pos += 1
-        result |= (byte & 0x7F) << shift
-        shift += 7
-        if not byte & 0x80:
-            return result, pos
-
-
-def _raw_fields(data: bytes) -> list[tuple[int, int | bytes]]:
-    """Split a protobuf message into (field number, value) pairs."""
-    fields: list[tuple[int, int | bytes]] = []
-    pos = 0
-    while pos < len(data):
-        key, pos = _decode_varint(data, pos)
-        field, wire_type = key >> 3, key & 7
-        if wire_type == 0:
-            value, pos = _decode_varint(data, pos)
-            fields.append((field, value))
-        elif wire_type == 2:
-            length, pos = _decode_varint(data, pos)
-            fields.append((field, data[pos : pos + length]))
-            pos += length
-        elif wire_type == 5:
-            pos += 4
-        elif wire_type == 1:
-            pos += 8
-        else:
-            raise ValueError(f"unsupported wire type {wire_type}")
-    return fields
-
-
-def _varint_field(field: int, value: int) -> bytes:
-    return _encode_varint(field << 3) + _encode_varint(value)
-
-
-def _create_raw_set_command(pdata: bytes, device_sn: str) -> Delta3CommandMessage:
-    """Wrap a hand-built SET payload in the same header the Delta3 commands use."""
-    packet = delta3_pb2.Delta3SendHeaderMsg()
-    message = packet.msg.add()
-    message.src = 32
-    message.dest = 2
-    message.d_src = 1
-    message.d_dest = 1
-    message.cmd_func = 254
-    message.cmd_id = 17
-    message.need_ack = 1
-    message.seq = Message.gen_seq()
-    message.product_id = 1
-    message.version = 19
-    message.payload_ver = 1
-    message.device_sn = device_sn
-    message.data_len = len(pdata)
-    message.pdata = pdata
-    # The payload is only used for logging; the undeclared fields are not in it.
-    return Delta3CommandMessage(delta3_pb2.Delta3SetCommand(), packet)
+    if power is not None:
+        payload.plug_in_info_ac_in_chg_pow_max = power
+    return _wrap_delta3_set_command(payload, device_sn)
 
 
 def _create_ups_high_sensitivity_command(enabled: int, device_sn: str) -> Delta3CommandMessage:
     low, high = UPS_HIGH_SENSITIVITY_VOLTS if enabled else UPS_NORMAL_VOLTS
-    return _create_raw_set_command(_varint_field(603, low) + _varint_field(604, high), device_sn)
+    payload = delta3_pb2.Delta3SetCommand(cfg_ups_grid_vol_min=low, cfg_ups_grid_vol_max=high)
+    return _wrap_delta3_set_command(payload, device_sn)
 
 
 def _create_car_input_current_command(amps: int, device_sn: str) -> Delta3CommandMessage:
-    entry = _varint_field(1, 1) + _varint_field(2, 1) + _varint_field(3, amps)
-    return _create_raw_set_command(_encode_varint(126 << 3 | 2) + _encode_varint(len(entry)) + entry, device_sn)
+    setting = delta3_pb2.Delta3PvDcChgSetting(pv_plug_index=1, pv_chg_vol_spec=1, pv_chg_amp_max=amps)
+    return _wrap_delta3_set_command(delta3_pb2.Delta3SetCommand(cfg_pv_dc_chg_setting=setting), device_sn)
 
 
-def _decode_undeclared_display_fields(pdata: bytes) -> dict[str, Any]:
-    """Read the DisplayPropertyUpload fields the DELTA 3 proto does not declare."""
-    result: dict[str, Any] = {}
-    fields = _raw_fields(pdata)
-    brightness = next((v for f, v in fields if f == 5 and isinstance(v, int)), None)
-    if brightness is not None:
-        result[SCREEN_BRIGHTNESS_KEY] = brightness
-    low = next((v for f, v in fields if f == 1678 and isinstance(v, int)), None)
+def _derive_air_settings(result: dict[str, Any]) -> None:
+    """Add the keys of the Air entities that no single display field holds."""
+    low = result.get("ups_grid_vol_min")
     if low is not None:
         result[UPS_HIGH_SENSITIVITY_KEY] = 1 if low >= UPS_HIGH_SENSITIVITY_VOLTS[0] else 0
-    for field, value in fields:
-        if field != 125 or not isinstance(value, bytes):
-            continue
-        for entry_field, entry_value in _raw_fields(value):
-            if entry_field != 1 or not isinstance(entry_value, bytes):
-                continue
-            entry = dict(_raw_fields(entry_value))
-            if entry.get(1) == 1 and entry.get(2) == 1 and isinstance(entry.get(3), int):
-                result[CAR_INPUT_CURRENT_KEY] = entry[3]
-    return result
+    for setting in result.get("pv_dc_chg_setting_list", {}).get("list_info", []):
+        if setting.get("pv_plug_index") == 1 and setting.get("pv_chg_vol_spec") == 1 and "pv_chg_amp_max" in setting:
+            result[CAR_INPUT_CURRENT_KEY] = setting["pv_chg_amp_max"]
 
 
 class Delta3Air1000(Delta3):
@@ -322,11 +230,6 @@ class Delta3Air1000(Delta3):
     @override
     def _decode_message_by_type(self, pdata: bytes, header_info: dict[str, Any]) -> dict[str, Any]:
         result = super()._decode_message_by_type(pdata, header_info)
-        if header_info.get("cmdFunc") == 254 and header_info.get("cmdId") == 21:
-            try:
-                extra = _decode_undeclared_display_fields(pdata)
-            except IndexError, ValueError:
-                extra = {}
-            if extra:
-                result = {**(result or {}), **extra}
+        if result and header_info.get("cmdFunc") == 254 and header_info.get("cmdId") == 21:
+            _derive_air_settings(result)
         return result
