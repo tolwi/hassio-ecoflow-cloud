@@ -11,13 +11,15 @@ import unittest
 
 MODULE_PATH = (
     Path(__file__).resolve().parents[1]
-    / "custom_components/ecoflow_cloud/devices/public/stream_5000_data.py"
+    / "custom_components/ecoflow_cloud/devices/public/data_bridge.py"
 )
-spec = importlib.util.spec_from_file_location("stream_5000_data", MODULE_PATH)
+spec = importlib.util.spec_from_file_location("data_bridge", MODULE_PATH)
 assert spec is not None and spec.loader is not None
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
-normalize_quota = module.normalize_quota
+def normalize_quota(raw):
+    """Read the flattened values from the existing public data bridge."""
+    return module.to_plain(raw)["params"]
 
 
 class TestStream5000Quota(unittest.TestCase):
@@ -28,16 +30,14 @@ class TestStream5000Quota(unittest.TestCase):
                 "bpBackupConfig": {"backupSoc": 20, "backupSocOnOff": True},
             }
         }
-        self.assertEqual(
-            normalize_quota(raw),
-            {
-                "sysEnergyStreamReport.bpSoc": 72,
-                "sysEnergyStreamReport.pvPwr": 490,
-                "sysEnergyStreamReport.gridPwr": -180,
-                "bpBackupConfig.backupSoc": 20,
-                "bpBackupConfig.backupSocOnOff": True,
-            },
-        )
+        normalized = normalize_quota(raw)
+        self.assertEqual(normalized["sysEnergyStreamReport.bpSoc"], 72)
+        self.assertEqual(normalized["sysEnergyStreamReport.pvPwr"], 490)
+        self.assertEqual(normalized["sysEnergyStreamReport.gridPwr"], -180)
+        self.assertEqual(normalized["bpBackupConfig.backupSoc"], 20)
+        self.assertIs(normalized["bpBackupConfig.backupSocOnOff"], True)
+        # Keep the original groups too, as to_plain already does for other devices.
+        self.assertIn("sysEnergyStreamReport", normalized)
 
     def test_flat_http(self):
         self.assertEqual(
@@ -110,12 +110,40 @@ class TestStream5000Quota(unittest.TestCase):
             with self.subTest(order=items):
                 self.assertEqual(normalize_quota(dict(items))["sysEnergyStreamReport.bpSoc"], 14)
 
+    def test_new_public_quota_groups_are_flattened(self):
+        """Forward-compatible with newly published structured JSON groups."""
+        raw = {
+            "params": {
+                "newEnergySection": {
+                    "subSection": {"power": 250, "enabled": False},
+                    "extra": [1, 2],
+                },
+                "newEnergySection.subSection.power": 220,
+                "newEnergySection-subSection.power": 100,
+            }
+        }
+        normalized = normalize_quota(raw)
+        self.assertEqual(normalized["newEnergySection.subSection.power"], 250)
+        self.assertIs(normalized["newEnergySection.subSection.enabled"], False)
+        self.assertEqual(normalized["newEnergySection.extra"], [1, 2])
+
+    def test_legacy_hyphen_does_not_override_canonical(self):
+        raw = {
+            "sysEnergyStreamReport.bpSoc": 25,
+            "sysEnergyStreamReport-bpSoc": 12,
+            "unrelated-setting": 42,
+        }
+        self.assertEqual(
+            normalize_quota(raw),
+            {"sysEnergyStreamReport.bpSoc": 25, "unrelated-setting": 42},
+        )
+
     def test_malformed_params(self):
         self.assertEqual(normalize_quota({"params": None}), {})
 
     def test_does_not_mutate_input(self):
         raw = {"bpBackupConfig": {"backupSoc": 15}}
-        self.assertEqual(normalize_quota(raw), {"bpBackupConfig.backupSoc": 15})
+        self.assertEqual(normalize_quota(raw)["bpBackupConfig.backupSoc"], 15)
         self.assertEqual(raw, {"bpBackupConfig": {"backupSoc": 15}})
 
 

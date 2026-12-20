@@ -2,7 +2,7 @@
 
 *Sensors*
 - Battery Level (`sysEnergyStreamReport.bpSoc`)
-- Power PV Sum (`sysEnergyStreamReport.pvPwr`)
+- Power PV Sum (`sysEnergyStreamReport.pvPwr`) (energy:  _[Device Name]_ Energy PV Sum)
 - Power Battery (`sysEnergyStreamReport.bpPwr`)
 - Power Sys Load (`sysEnergyStreamReport.loadPwr`)
 - Power Grid (`sysEnergyStreamReport.gridPwr`)

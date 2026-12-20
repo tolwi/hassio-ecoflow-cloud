@@ -445,10 +445,8 @@ class StreamAC(BaseDevice):
     def selects(self, client: EcoflowApiClient) -> list[SelectEntity]:
         return []
 
-    def _prepare_data(self, raw_data) -> dict[str, Any]:
-        res = super()._prepare_data(raw_data)
-        res = to_plain(res)
-        return res
+    def _prepare_data(self, raw_data: bytes) -> dict[str, Any]:
+        return to_plain(super()._prepare_data(raw_data))
 
     def _status_sensor(self, client: EcoflowApiClient) -> StatusSensorEntity:
         return StatusSensorEntity(client, self)
