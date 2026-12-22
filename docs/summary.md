@@ -1309,7 +1309,7 @@
 
 </p></details>
 
-<details><summary> OCEAN_SMART_PANEL <i>(sensors: 143, binary_sensors: 4)</i> </summary>
+<details><summary> OCEAN_SMART_PANEL <i>(sensors: 143, binary_sensors: 44)</i> </summary>
 <p>
 
 *Sensors*
@@ -1452,20 +1452,60 @@
 - Grid Power
 - Grid Import Power (energy:  _[Device Name]_ Grid Import Energy)
 - Grid Export Power (energy:  _[Device Name]_ Grid Export Energy)
-- Grid Meter 964  _(disabled)_
-- Grid Meter 965  _(disabled)_
-- Grid Meter 966  _(disabled)_
-- Grid Meter 967  _(disabled)_
+- Grid L1 Reactive Power  _(disabled)_
+- Grid L2 Reactive Power  _(disabled)_
+- Grid L1 Apparent Power  _(disabled)_
+- Grid L2 Apparent Power  _(disabled)_
 
 *Binary sensors*
 - Grid
 - Grid Energized
 - EPS Mode  _(disabled)_
 - Storm Guard  _(disabled)_
+- Circuit 1 On  _(disabled)_
+- Circuit 2 On  _(disabled)_
+- Circuit 3 On  _(disabled)_
+- Circuit 4 On  _(disabled)_
+- Circuit 5 On  _(disabled)_
+- Circuit 6 On  _(disabled)_
+- Circuit 7 On  _(disabled)_
+- Circuit 8 On  _(disabled)_
+- Circuit 9 On  _(disabled)_
+- Circuit 10 On  _(disabled)_
+- Circuit 11 On  _(disabled)_
+- Circuit 12 On  _(disabled)_
+- Circuit 13 On  _(disabled)_
+- Circuit 14 On  _(disabled)_
+- Circuit 15 On  _(disabled)_
+- Circuit 16 On  _(disabled)_
+- Circuit 17 On  _(disabled)_
+- Circuit 18 On  _(disabled)_
+- Circuit 19 On  _(disabled)_
+- Circuit 20 On  _(disabled)_
+- Circuit 21 On  _(disabled)_
+- Circuit 22 On  _(disabled)_
+- Circuit 23 On  _(disabled)_
+- Circuit 24 On  _(disabled)_
+- Circuit 25 On  _(disabled)_
+- Circuit 26 On  _(disabled)_
+- Circuit 27 On  _(disabled)_
+- Circuit 28 On  _(disabled)_
+- Circuit 29 On  _(disabled)_
+- Circuit 30 On  _(disabled)_
+- Circuit 31 On  _(disabled)_
+- Circuit 32 On  _(disabled)_
+- Circuit 33 On  _(disabled)_
+- Circuit 34 On  _(disabled)_
+- Circuit 35 On  _(disabled)_
+- Circuit 36 On  _(disabled)_
+- Circuit 37 On  _(disabled)_
+- Circuit 38 On  _(disabled)_
+- Circuit 39 On  _(disabled)_
+- Circuit 40 On  _(disabled)_
 
 </p></details>
 
-<details><summary> OCEAN_PRO <i>(sensors: 72)</i> </summary>
+<details><summary> OCEAN_PRO <i>(sensors: 85)</i> </summary>
 <p>
 
 *Sensors*
@@ -1474,7 +1514,20 @@
 - Grid Power
 - Battery Pack Voltage  _(disabled)_
 - Battery Packs Online  _(disabled)_
-- Battery Pack Current (raw)  _(disabled)_
+- Battery Pack Current  _(disabled)_
+- Total Charge Energy
+- Total Discharge Energy
+- Stored Energy
+- Full Energy  _(disabled)_
+- Cycles
+- State of Health
+- Cycle State of Health  _(disabled)_
+- Max Cell Volts  _(disabled)_
+- Min Cell Volts  _(disabled)_
+- Max Cell Temperature  _(disabled)_
+- Min Cell Temperature  _(disabled)_
+- Charge Remaining Time
+- Discharge Remaining Time
 - Battery Power
 - PCS Phase A Voltage
 - PCS Phase A Current

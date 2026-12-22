@@ -322,10 +322,11 @@ class RemainSensorEntity(BaseSensorEntity):
     _attr_native_unit_of_measurement = UnitOfTime.MINUTES
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_default_value: Any = 0
+    _max_minutes = 5000  # anything above reads 0
 
     def _update_value(self, val: Any) -> Any:
         ival = int(val)
-        if ival < 0 or ival > 5000:
+        if ival < 0 or ival > self._max_minutes:
             ival = 0
 
         return super()._update_value(ival)
