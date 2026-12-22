@@ -79,7 +79,7 @@ class EcoflowPublicApiClient(EcoflowApiClient):
             except Exception:
                 _LOGGER.exception("Error retrieving %s", sn)
 
-    async def call_api(self, endpoint: str, params: dict[str, str] | None = None) -> dict:
+    async def call_api(self, endpoint: str, params: dict[str, Any] | None = None, method: str = "GET") -> dict:
         self.nonce = str(random.randint(10000, 1000000))
         self.timestamp = str(int(time.time() * 1000))
         async with aiohttp.ClientSession() as session:
@@ -96,11 +96,20 @@ class EcoflowPublicApiClient(EcoflowApiClient):
                 "sign": sign,
             }
 
-            _LOGGER.debug("Request: %s %s.", str(endpoint), str(params_str))
-            resp = await session.get(
-                f"https://{self.api_domain}/iot-open/sign{endpoint}?{params_str}",
-                headers=headers,
-            )
+            _LOGGER.debug("Request: %s %s %s.", method, str(endpoint), str(params_str))
+            if method == "GET":
+                resp = await session.get(
+                    f"https://{self.api_domain}/iot-open/sign{endpoint}?{params_str}",
+                    headers=headers,
+                )
+            else:
+                headers["Content-Type"] = "application/json;charset=UTF-8"
+                resp = await session.request(
+                    method,
+                    f"https://{self.api_domain}/iot-open/sign{endpoint}",
+                    headers=headers,
+                    json=params,
+                )
             json_resp = await self._get_json_response(resp)
             _LOGGER.debug(
                 "Request: %s %s. Response : %s",
@@ -134,9 +143,25 @@ class EcoflowPublicApiClient(EcoflowApiClient):
 
         return self.__encrypt_hmac_sha256(target_str, self.secret_key)
 
-    def __sort_and_concat_params(self, params: dict[str, str]) -> str:
+    def __flatten_params(self, params: dict[str, Any], prefix: str = "") -> dict[str, Any]:
+        flat: dict[str, Any] = {}
+        for key, value in params.items():
+            name = f"{prefix}.{key}" if prefix else key
+            if isinstance(value, dict):
+                flat.update(self.__flatten_params(value, name))
+            elif isinstance(value, list):
+                for idx, item in enumerate(value):
+                    if isinstance(item, dict):
+                        flat.update(self.__flatten_params(item, f"{name}[{idx}]"))
+                    else:
+                        flat[f"{name}[{idx}]"] = item
+            else:
+                flat[name] = value
+        return flat
+
+    def __sort_and_concat_params(self, params: dict[str, Any]) -> str:
         # Sort the dictionary items by key
-        sorted_items = sorted(params.items(), key=lambda x: x[0])
+        sorted_items = sorted(self.__flatten_params(params).items(), key=lambda x: x[0])
 
         # Create a list of "key=value" strings
         param_strings = [f"{key}={value}" for key, value in sorted_items]
