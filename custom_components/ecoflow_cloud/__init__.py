@@ -1,4 +1,5 @@
 import logging
+import time
 from typing import Any, Final
 
 import aiohttp
@@ -69,6 +70,9 @@ OPTS_ASSUME_OFFLINE_SEC: Final = "assume_offline_sec"
 OPTS_VERBOSE_STATUS_MODE: Final = "verbose_status_mode"
 OPTS_RESET_SENSORS_ON_OFFLINE: Final = "reset_sensors_on_offline"
 OPTS_ENERGY_UPDATE_INTERVAL_SEC: Final = "energy_update_interval_sec"
+
+# Rejected MQTT credentials younger than this are not worth another login: ask for reauth instead
+MIN_RELOGIN_INTERVAL_SEC: Final = 600
 
 DEFAULT_REFRESH_PERIOD_SEC: Final = 5
 DEFAULT_ASSUME_OFFLINE_SEC: Final = 300  # 5 minutes
@@ -307,11 +311,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         device = api_client.configure_device(device_data, api_devices_map)
         device.configure(hass)
 
-    def request_reauth() -> None:
+    def handle_auth_failure() -> None:
         # called from the paho thread once EcoFlow rejects the MQTT credentials
-        hass.loop.call_soon_threadsafe(entry.async_start_reauth, hass)
+        if time.monotonic() - api_client.mqtt_client.started_at >= MIN_RELOGIN_INTERVAL_SEC:
+            # They have gone stale, but the account login is probably still good. A reload logs in
+            # again for new ones, and setup asks for reauth if that login is rejected.
+            _LOGGER.info("EcoFlow no longer accepts the MQTT credentials of %s, logging in again", entry.title)
+            hass.loop.call_soon_threadsafe(hass.config_entries.async_schedule_reload, entry.entry_id)
+        else:
+            # fresh from a login and already rejected: logging in again could go on forever
+            hass.loop.call_soon_threadsafe(entry.async_start_reauth, hass)
 
-    api_client.on_auth_failure = request_reauth
+    api_client.on_auth_failure = handle_auth_failure
     await hass.async_add_executor_job(api_client.start)
     hass.data[ECOFLOW_DOMAIN][entry.entry_id] = api_client
 
