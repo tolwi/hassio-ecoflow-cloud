@@ -44,6 +44,15 @@ DELTA 3 does not have (both captured from the app):
   126, a ``{1: 1, 2: 1, 3: amps}`` message, and reported in field 125, a
   list of such entries (field 1), as the one with the same ``1: 1, 2: 1`` key.
 
+The Air always reports ``bms_chg_dsg_state`` as 0, so the DELTA 3 Battery
+Charging State sensor would stay "idle" forever. ``cms_chg_dsg_state`` in the
+same message follows the battery, with the same 0/1/2 values, so the sensor
+reads that instead.
+
+Battery Power reads ``pow_get_bms``, the power at the battery itself. It is
+positive while charging and negative while discharging. While charging it is
+lower than AC In Power (41 W against 98 W seen).
+
 Screen brightness (0-100 %) is set with the declared ``lcd_light`` field and
 reported in DisplayPropertyUpload field 5.
 """
@@ -59,6 +68,7 @@ from custom_components.ecoflow_cloud.api import EcoflowApiClient
 from custom_components.ecoflow_cloud.devices import const
 from custom_components.ecoflow_cloud.devices.internal.delta3 import (
     Delta3,
+    Delta3ChargingStateSensorEntity,
     Delta3CommandMessage,
     _create_delta3_proto_command,
     _wrap_delta3_set_command,
@@ -66,6 +76,7 @@ from custom_components.ecoflow_cloud.devices.internal.delta3 import (
 from custom_components.ecoflow_cloud.devices.internal.proto import ef_delta3_pb2 as delta3_pb2
 from custom_components.ecoflow_cloud.number import BrightnessLevelEntity
 from custom_components.ecoflow_cloud.select import DictSelectEntity
+from custom_components.ecoflow_cloud.sensor import WattsSensorEntity
 from custom_components.ecoflow_cloud.switch import EnabledEntity
 
 # Keys of DELTA 3 entities for hardware or features the Air does not have.
@@ -162,7 +173,20 @@ class Delta3Air1000(Delta3):
             name = _SENSOR_NAMES.get(getattr(sensor, "mqtt_key", ""))
             if name is not None:
                 sensor._attr_name = name
+        sensors = [
+            self._charging_state_sensor(client, s) if isinstance(s, Delta3ChargingStateSensorEntity) else s
+            for s in sensors
+        ]
+        sensors.append(WattsSensorEntity(client, self, "pow_get_bms", "Battery Power").with_icon("mdi:home-battery"))
         return sensors
+
+    def _charging_state_sensor(
+        self, client: EcoflowApiClient, inherited: Delta3ChargingStateSensorEntity
+    ) -> Delta3ChargingStateSensorEntity:
+        """Read the state from the CMS field, keeping the unique_id so existing entities carry over."""
+        sensor = Delta3ChargingStateSensorEntity(client, self, "cms_chg_dsg_state", const.BATTERY_CHARGING_STATE)
+        sensor._attr_unique_id = inherited._attr_unique_id
+        return sensor
 
     @staticmethod
     @override
