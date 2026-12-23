@@ -7,7 +7,7 @@
 - Main Remain Capacity (`bms_remain_cap`)   _(disabled)_
 - State of Health (`bms_batt_soh`)
 - Battery Level (`cms_batt_soc`)
-- Battery Charging State (`bms_chg_dsg_state`)
+- Battery Charging State (`cms_chg_dsg_state`)
 - Total In Power (`pow_in_sum_w`) (energy:  _[Device Name]_ Total In Energy)
 - Total Out Power (`pow_out_sum_w`) (energy:  _[Device Name]_ Total Out Energy)
 - Solar In Power (`pow_get_pv`)
@@ -31,6 +31,7 @@
 - Cycles (`cycles`)
 - Solar In Energy (`pv_in_energy`)
 - Status
+- Battery Power (`pow_get_bms`)
 
 *Switches*
 - AC Enabled (`cfg_ac_out_open` -> `{"Delta3SendHeaderMsg": {"msg": [{"pdata": {"Delta3SetCommand": {"cfg_ac_out_open": 1}}, "src": 32, "dest": 2, "d_src": 1, "d_dest": 1, "cmd_func": 254, "cmd_id": 17, "data_len": 3, "need_ack": 1, "product_id": 1, "version": 19, "payload_ver": 1, "device_sn": "SN"}]}}`)

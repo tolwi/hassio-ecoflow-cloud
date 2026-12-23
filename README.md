@@ -451,7 +451,7 @@ from Home Assistant.
 
 </p></details>
 
-<details><summary> DELTA_3_AIR_1000 <i>(sensors: 30, switches: 4, sliders: 4, selects: 5)</i> </summary>
+<details><summary> DELTA_3_AIR_1000 <i>(sensors: 31, switches: 4, sliders: 4, selects: 5)</i> </summary>
 <p>
 
 *Sensors*
@@ -485,6 +485,7 @@ from Home Assistant.
 - Cycles
 - Solar In Energy
 - Status
+- Battery Power
 
 *Switches*
 - AC Enabled
