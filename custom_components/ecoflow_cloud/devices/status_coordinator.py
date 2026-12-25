@@ -57,11 +57,11 @@ class DeviceStatusCoordinator(DataUpdateCoordinator[None]):
         return not self._clients
 
     def _collect_all_devices(self) -> dict[str, list]:
-        """Collect all devices grouped by SN. Same SN may appear in multiple clients."""
+        """Collect all devices grouped by the SN /device/list reports (the parent's for sub devices)."""
         all_devices: dict[str, list] = {}
         for client in self._clients.values():
-            for sn, device in client.devices.items():
-                all_devices.setdefault(sn, []).append(device)
+            for device in client.devices.values():
+                all_devices.setdefault(device.device_info.sn, []).append(device)
         return all_devices
 
     def _public_clients(self) -> list[EcoflowApiClient]:

@@ -73,9 +73,17 @@ class EcoflowPublicApiClient(EcoflowApiClient):
 
         for sn in target_devices:
             try:
-                raw = await self.call_api("/device/quota/all", {"sn": sn})
+                device = self.devices[sn]
+                # the API only knows a sub device by its parent's serial
+                raw = await self.call_api("/device/quota/all", {"sn": device.device_info.sn})
                 if "data" in raw:
-                    self.devices[sn].data.add_data(PreparedData(None, {"params": raw["data"]}, raw, False))
+                    params = {"params": raw["data"]}
+                    if device.device_data.parent is not None:
+                        # keys are "<moduleType>.<moduleSn>.<field>"
+                        prefix = f"{device.device_data.device_type}.{sn}."
+                        fields = {k.removeprefix(prefix): v for k, v in raw["data"].items() if k.startswith(prefix)}
+                        params = {"moduleSn": sn, "params": fields}
+                    device.data.add_data(PreparedData(None, params, raw, False))
             except Exception:
                 _LOGGER.exception("Error retrieving %s", sn)
 
