@@ -696,7 +696,8 @@ class SmartHomePanel(BaseDevice):
                         "chSta": ch_sta,
                     },
                     "comCfg": {
-                        "timeScale": list(time_scale) if time_scale is not None else [-1] * 18,
+                        # End the full-day default at 23:50 rather than 24:00, which the panel rejects.
+                        "timeScale": list(time_scale) if time_scale is not None else [-1] * 17 + [127],
                         "isCfg": 1,
                         "type": 1,
                         "timeRange": dict(time_range),
