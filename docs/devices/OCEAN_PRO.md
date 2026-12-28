@@ -28,6 +28,51 @@
 - PCS Phase B Current (`pcsB_current`)
 - PCS Phase B Power (`pcsB_power`)
 - Status
+- Pack 1 Battery Level (`bp1_level`)   _(disabled)_
+- Pack 1 Max SoC (`bp1_soc`)   _(disabled)_
+- Pack 1 Max Cell Volts (`bp1_cell_max`)   _(disabled)_
+- Pack 1 Min Cell Volts (`bp1_cell_min`)   _(disabled)_
+- Pack 1 Cell Voltage Difference (`bp1_cell_spread`)   _(disabled)_
+- Pack 2 Battery Level (`bp2_level`)   _(disabled)_
+- Pack 2 Max SoC (`bp2_soc`)   _(disabled)_
+- Pack 2 Max Cell Volts (`bp2_cell_max`)   _(disabled)_
+- Pack 2 Min Cell Volts (`bp2_cell_min`)   _(disabled)_
+- Pack 2 Cell Voltage Difference (`bp2_cell_spread`)   _(disabled)_
+- Pack 3 Battery Level (`bp3_level`)   _(disabled)_
+- Pack 3 Max SoC (`bp3_soc`)   _(disabled)_
+- Pack 3 Max Cell Volts (`bp3_cell_max`)   _(disabled)_
+- Pack 3 Min Cell Volts (`bp3_cell_min`)   _(disabled)_
+- Pack 3 Cell Voltage Difference (`bp3_cell_spread`)   _(disabled)_
+- Pack 4 Battery Level (`bp4_level`)   _(disabled)_
+- Pack 4 Max SoC (`bp4_soc`)   _(disabled)_
+- Pack 4 Max Cell Volts (`bp4_cell_max`)   _(disabled)_
+- Pack 4 Min Cell Volts (`bp4_cell_min`)   _(disabled)_
+- Pack 4 Cell Voltage Difference (`bp4_cell_spread`)   _(disabled)_
+- Pack 5 Battery Level (`bp5_level`)   _(disabled)_
+- Pack 5 Max SoC (`bp5_soc`)   _(disabled)_
+- Pack 5 Max Cell Volts (`bp5_cell_max`)   _(disabled)_
+- Pack 5 Min Cell Volts (`bp5_cell_min`)   _(disabled)_
+- Pack 5 Cell Voltage Difference (`bp5_cell_spread`)   _(disabled)_
+- Pack 6 Battery Level (`bp6_level`)   _(disabled)_
+- Pack 6 Max SoC (`bp6_soc`)   _(disabled)_
+- Pack 6 Max Cell Volts (`bp6_cell_max`)   _(disabled)_
+- Pack 6 Min Cell Volts (`bp6_cell_min`)   _(disabled)_
+- Pack 6 Cell Voltage Difference (`bp6_cell_spread`)   _(disabled)_
+- Pack 7 Battery Level (`bp7_level`)   _(disabled)_
+- Pack 7 Max SoC (`bp7_soc`)   _(disabled)_
+- Pack 7 Max Cell Volts (`bp7_cell_max`)   _(disabled)_
+- Pack 7 Min Cell Volts (`bp7_cell_min`)   _(disabled)_
+- Pack 7 Cell Voltage Difference (`bp7_cell_spread`)   _(disabled)_
+- Pack 8 Battery Level (`bp8_level`)   _(disabled)_
+- Pack 8 Max SoC (`bp8_soc`)   _(disabled)_
+- Pack 8 Max Cell Volts (`bp8_cell_max`)   _(disabled)_
+- Pack 8 Min Cell Volts (`bp8_cell_min`)   _(disabled)_
+- Pack 8 Cell Voltage Difference (`bp8_cell_spread`)   _(disabled)_
+- Pack 9 Battery Level (`bp9_level`)   _(disabled)_
+- Pack 9 Max SoC (`bp9_soc`)   _(disabled)_
+- Pack 9 Max Cell Volts (`bp9_cell_max`)   _(disabled)_
+- Pack 9 Min Cell Volts (`bp9_cell_min`)   _(disabled)_
+- Pack 9 Cell Voltage Difference (`bp9_cell_spread`)   _(disabled)_
 - Grid Frequency (`grid_freq`)
 - Grid Voltage L1 (`grid_voltage_l1`)
 - Grid Voltage L2 (`grid_voltage_l2`)

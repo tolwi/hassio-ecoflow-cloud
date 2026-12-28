@@ -1505,7 +1505,7 @@
 
 </p></details>
 
-<details><summary> OCEAN_PRO <i>(sensors: 85)</i> </summary>
+<details><summary> OCEAN_PRO <i>(sensors: 130)</i> </summary>
 <p>
 
 *Sensors*
@@ -1536,6 +1536,51 @@
 - PCS Phase B Current
 - PCS Phase B Power
 - Status
+- Pack 1 Battery Level  _(disabled)_
+- Pack 1 Max SoC  _(disabled)_
+- Pack 1 Max Cell Volts  _(disabled)_
+- Pack 1 Min Cell Volts  _(disabled)_
+- Pack 1 Cell Voltage Difference  _(disabled)_
+- Pack 2 Battery Level  _(disabled)_
+- Pack 2 Max SoC  _(disabled)_
+- Pack 2 Max Cell Volts  _(disabled)_
+- Pack 2 Min Cell Volts  _(disabled)_
+- Pack 2 Cell Voltage Difference  _(disabled)_
+- Pack 3 Battery Level  _(disabled)_
+- Pack 3 Max SoC  _(disabled)_
+- Pack 3 Max Cell Volts  _(disabled)_
+- Pack 3 Min Cell Volts  _(disabled)_
+- Pack 3 Cell Voltage Difference  _(disabled)_
+- Pack 4 Battery Level  _(disabled)_
+- Pack 4 Max SoC  _(disabled)_
+- Pack 4 Max Cell Volts  _(disabled)_
+- Pack 4 Min Cell Volts  _(disabled)_
+- Pack 4 Cell Voltage Difference  _(disabled)_
+- Pack 5 Battery Level  _(disabled)_
+- Pack 5 Max SoC  _(disabled)_
+- Pack 5 Max Cell Volts  _(disabled)_
+- Pack 5 Min Cell Volts  _(disabled)_
+- Pack 5 Cell Voltage Difference  _(disabled)_
+- Pack 6 Battery Level  _(disabled)_
+- Pack 6 Max SoC  _(disabled)_
+- Pack 6 Max Cell Volts  _(disabled)_
+- Pack 6 Min Cell Volts  _(disabled)_
+- Pack 6 Cell Voltage Difference  _(disabled)_
+- Pack 7 Battery Level  _(disabled)_
+- Pack 7 Max SoC  _(disabled)_
+- Pack 7 Max Cell Volts  _(disabled)_
+- Pack 7 Min Cell Volts  _(disabled)_
+- Pack 7 Cell Voltage Difference  _(disabled)_
+- Pack 8 Battery Level  _(disabled)_
+- Pack 8 Max SoC  _(disabled)_
+- Pack 8 Max Cell Volts  _(disabled)_
+- Pack 8 Min Cell Volts  _(disabled)_
+- Pack 8 Cell Voltage Difference  _(disabled)_
+- Pack 9 Battery Level  _(disabled)_
+- Pack 9 Max SoC  _(disabled)_
+- Pack 9 Max Cell Volts  _(disabled)_
+- Pack 9 Min Cell Volts  _(disabled)_
+- Pack 9 Cell Voltage Difference  _(disabled)_
 - Grid Frequency
 - Grid Voltage L1
 - Grid Voltage L2

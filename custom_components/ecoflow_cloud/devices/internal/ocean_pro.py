@@ -30,7 +30,7 @@ from homeassistant.components.number import NumberEntity
 from homeassistant.components.select import SelectEntity
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
 from homeassistant.components.switch import SwitchEntity
-from homeassistant.const import UnitOfApparentPower, UnitOfReactivePower
+from homeassistant.const import UnitOfApparentPower, UnitOfElectricPotential, UnitOfReactivePower
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.storage import Store
 
@@ -54,6 +54,7 @@ from custom_components.ecoflow_cloud.sensor import (
     FrequencySensorEntity,
     InEnergySensorEntity,
     InWattsSensorEntity,
+    LevelSensorEntity,
     MilliampSensorEntity,
     MilliVoltSensorEntity,
     MiscSensorEntity,
@@ -174,6 +175,9 @@ BATT_P_MAX = 30_000.0  # bank charge/discharge peaks ~21 kW; abs above this is r
 #   October, 10-16 °C in December for a garage install).
 # Each 32/177 message carries ONE pack, tagged by slot (a single MQTT frame often batches several
 # of them; see _decode_envelopes), so bank figures are rolled up across slots.
+# The same frame also feeds a small set of sensors per pack (BP_PACK_FIELDS). The bank's max and
+# min cell voltage come from different packs, which sit at different voltages, so their
+# difference says nothing about cell balance; that takes both extremes from ONE pack.
 BATTERY_PACK_CMD = (32, 177)
 P_CMDFUNC, P_CMDID = "1.8", "1.9"  # header cmdFunc / cmdId in the flattened frame
 P_BP_SLOT = "1.1.5"  # 32/177: pack slot index
@@ -192,6 +196,17 @@ BP_ROLLUP_FIELDS: dict[str, tuple[int, Callable[[list[float]], float]]] = {
     "bp_cell_min_vol": (48, min),  # mV
     "bp_max_cell_temp": (33, max),  # °C
     "bp_min_cell_temp": (34, min),  # °C
+}
+# Slots given their own sensors; a pack in a higher slot still counts towards the bank figures.
+BP_SLOTS = 9
+# Per-pack sensors, slot n's key being bp{n}_<suffix>: suffix -> (field, min, max).
+# bp_soc [10] is whole percent. bp_max_soc [13] is a float and kept moving (96.4 %) while bp_soc
+# and bp_target_soc [11] held at 95 % during a charge.
+BP_PACK_FIELDS: dict[str, tuple[int, float, float]] = {
+    "level": (10, 0.0, 100.0),  # %
+    "soc": (13, 0.0, 100.0),  # %
+    "cell_max": (47, 1_000.0, 5_000.0),  # mV
+    "cell_min": (48, 1_000.0, 5_000.0),  # mV
 }
 # The lifetime counters: kept per slot as a running total plus the pack's last reading (see
 # _count), and saved across restarts.
@@ -411,6 +426,21 @@ class BankRemainSensorEntity(RemainSensorEntity):
     _max_minutes = REM_TIME_MAX_MIN
 
 
+class PackCellVoltSensorEntity(MilliVoltSensorEntity):
+    """Cell voltage of one pack, shown to 1 mV. Holds its last value while the device is offline:
+    the parent's default would write 3 mV into the history."""
+
+    _attr_default_value = None
+    _attr_suggested_display_precision = 3
+
+
+class PackCellVoltDiffSensorEntity(PackCellVoltSensorEntity):
+    """Max minus min cell voltage of one pack, in mV."""
+
+    _attr_suggested_unit_of_measurement = UnitOfElectricPotential.MILLIVOLT
+    _attr_suggested_display_precision = 0
+
+
 class OceanPanel(SmartHomePanel3):
     """OCEAN Smart Electrical Panel 40 (HR61…, private / app API). Read-only.
 
@@ -620,6 +650,16 @@ class OceanProInverter(DeltaPro3):
             # Scheduled, not silence-triggered — see QUOTA_REFRESH_SEC.
             QuotaScheduledStatusSensorEntity(client, self, QUOTA_REFRESH_SEC, "Status", "status"),
         ]
+        # Per-pack detail (32/177 — see BP_PACK_FIELDS), disabled by default: most systems have
+        # fewer than BP_SLOTS packs.
+        for n in range(1, BP_SLOTS + 1):
+            out += [
+                LevelSensorEntity(client, self, f"bp{n}_level", const.PACK_N_BATTERY_LEVEL % n, enabled=False, diagnostic=True),
+                LevelSensorEntity(client, self, f"bp{n}_soc", const.PACK_N_MAX_SOC % n, enabled=False, diagnostic=True),
+                PackCellVoltSensorEntity(client, self, f"bp{n}_cell_max", const.PACK_N_MAX_CELL_VOLT % n, enabled=False, diagnostic=True),
+                PackCellVoltSensorEntity(client, self, f"bp{n}_cell_min", const.PACK_N_MIN_CELL_VOLT % n, enabled=False, diagnostic=True),
+                PackCellVoltDiffSensorEntity(client, self, f"bp{n}_cell_spread", const.PACK_N_CELL_VOLT_DIFF % n, enabled=False, diagnostic=True),
+            ]
         # Grid-side metering (254/22 status frame): frequency + per-leg voltage/current.
         # Distinct from the PCS/inverter-output legs above — this is the grid connection.
         out += [
@@ -892,6 +932,8 @@ class OceanProInverter(DeltaPro3):
                 pack[bank_key] = v
         if counted:
             self._save_counters()
+        if 1 <= slot <= BP_SLOTS:
+            self._decode_pack_detail(slot, flat, params)
 
         # Recompute the whole bank from scratch each frame rather than
         # incrementally: N is tiny (a handful of packs) and this is not a hot
@@ -922,6 +964,20 @@ class OceanProInverter(DeltaPro3):
                 if values:
                     _store_raw(params, bank_key, rollup(values))
         return True
+
+    def _decode_pack_detail(self, slot: int, flat: dict[str, Any], params: dict[str, Any]) -> None:
+        """One pack's own SoC and cell voltage extremes — see BP_PACK_FIELDS."""
+        values: dict[str, int | float] = {}
+        for suffix, (field, lo, hi) in BP_PACK_FIELDS.items():
+            v = _flat_num(flat, field)
+            if v is not None and lo <= v <= hi:
+                values[suffix] = v
+        # Only from one frame: the extremes move together, so mixing two samples would show a
+        # difference the pack never had.
+        if "cell_max" in values and "cell_min" in values:
+            values["cell_spread"] = values["cell_max"] - values["cell_min"]
+        for suffix, v in values.items():
+            _store_raw(params, f"bp{slot}_{suffix}", v)
 
     def _save_counters(self) -> None:
         """Save the per-slot counters within PACK_SAVE_DELAY_S, from the MQTT client thread.
