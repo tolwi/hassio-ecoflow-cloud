@@ -38,8 +38,9 @@ and clears the explicit-offline flag.
 
 `on_explicit_status(online)` is authoritative, the cloud actually told us. It
 comes from the MQTT status topic, the `online` field on a `latestQuotas` reply,
-or the global `/device/list` poll. An explicit online behaves like a data
-message. An explicit offline sets a sticky flag, and only the next data message
+or the global `/device/list` poll. For the status, an explicit online behaves like
+a data message, but it does not refresh the last-data timestamp. An explicit
+offline sets a sticky flag, and only the next data message or explicit online
 clears it.
 
 Everything reaches the tracker through `EcoflowDataHolder.__accept_prepared_data`,
@@ -66,8 +67,8 @@ while most public ones use the plain `StatusSensorEntity`.
 
 ## Status computation
 
-Computed on read from the explicit-offline flag, the age of the last data, and
-`assume_offline_sec` (default 300s):
+Computed on read from the explicit-offline flag, the age of the last data or
+explicit online (whichever is newer), and `assume_offline_sec` (default 300s):
 
 - explicit-offline flag set → `OFFLINE`
 - else age < `assume_offline_sec` → `ONLINE`
@@ -146,7 +147,9 @@ and publishes the running count as `reconnects`.
 Attributes:
 
 - `SN`
-- `data_last_update`, age of the last data message. Rendered as `< N sec` while
+- `data_last_update`, age of the last data message. Explicit status signals do not
+  count, so it can be old while the sensor says `online`. An online `latestQuotas`
+  reply carries params and therefore counts as data. Rendered as `< N sec` while
   within `assume_offline_sec`, otherwise as the raw timestamp.
 - `status_last_update`, same rendering, for the last explicit status signal. It
   appears once the sensor has published its first state.

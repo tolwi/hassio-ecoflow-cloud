@@ -31,6 +31,7 @@ class StatusTracker:
         self._assume_offline_sec = assume_offline_sec
         self._force_offline_sec = assume_offline_sec * 3
         self._last_data_time: datetime = _EPOCH
+        self._last_online_time: datetime = _EPOCH  # last data or explicit online, drives the status
         self._explicit_offline: bool = False
         self._explicit_status_count: int = 0
         self._explicit_status_last_time: datetime | None = None
@@ -45,7 +46,7 @@ class StatusTracker:
 
     def on_data_received(self):
         """Called when any MQTT/API message with actual params arrives."""
-        self._last_data_time = dt.utcnow()
+        self._last_data_time = self._last_online_time = dt.utcnow()
         self._explicit_offline = False
         self._data_received_count += 1
 
@@ -54,7 +55,7 @@ class StatusTracker:
         self._explicit_status_count += 1
         self._explicit_status_last_time = dt.utcnow()
         if online:
-            self._last_data_time = dt.utcnow()
+            self._last_online_time = dt.utcnow()
             self._explicit_offline = False
         else:
             self._explicit_offline = True
@@ -63,7 +64,7 @@ class StatusTracker:
     def status(self) -> OnlineStatus:
         if self._explicit_offline:
             return OnlineStatus.OFFLINE
-        age = (dt.utcnow() - self._last_data_time).total_seconds()
+        age = (dt.utcnow() - self._last_online_time).total_seconds()
         if age < self._assume_offline_sec:
             return OnlineStatus.ONLINE
         if age < self._force_offline_sec:
