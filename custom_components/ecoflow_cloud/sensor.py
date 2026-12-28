@@ -769,6 +769,10 @@ class StatusSensorEntity(SensorEntity, EcoFlowAbstractDataEntity):  # type: igno
         status = self._tracker.status
         changed = status != self._prev_status
 
+        # Data can go quiet, or come back, while explicit signals keep the status unchanged
+        if self._attrs[ATTR_STATUS_DATA_LAST_UPDATE] != self._format_age(self._tracker.last_data_time):
+            changed = True
+
         if self._schedule_mqtt_reconnect():
             changed = True
 
