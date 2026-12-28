@@ -208,6 +208,17 @@ BP_PACK_FIELDS: dict[str, tuple[int, float, float]] = {
     "cell_max": (47, 1_000.0, 5_000.0),  # mV
     "cell_min": (48, 1_000.0, 5_000.0),  # mV
 }
+# Cell voltages of the pack [bp_cell_vol, 46]: a packed F32 array in mV, one per cell, whose
+# largest and smallest equal fields 47 / 48. _pb_flatten returns a packed array as a hex string.
+P_BP_CELL_VOL = "1.1.46"
+BP_CELLS = 12
+# Cells being balanced [bp_bal_sta, 42], one bit per cell, bit 0 = cell 1. The app publishes no
+# legend; this is read from captures of five packs over two full charges on 2026-12-28. In the
+# frames that carried the cell voltages, all eight flagged cells were 47-82 mV above their pack's
+# lowest cell. Odd and even cells are never flagged together: the two groups take turns. Balancing
+# started near the top of a charge, first seen at 51 mV between a pack's cells and not at 45 mV,
+# and carried on after the charge ended, down to about 26 mV.
+F_BP_BAL_STA = 42
 # The lifetime counters: kept per slot as a running total plus the pack's last reading (see
 # _count), and saved across restarts.
 BP_COUNTERS = ("bp_accu_chg_energy", "bp_accu_dsg_energy")
@@ -659,6 +670,13 @@ class OceanProInverter(DeltaPro3):
                 PackCellVoltSensorEntity(client, self, f"bp{n}_cell_max", const.PACK_N_MAX_CELL_VOLT % n, enabled=False, diagnostic=True),
                 PackCellVoltSensorEntity(client, self, f"bp{n}_cell_min", const.PACK_N_MIN_CELL_VOLT % n, enabled=False, diagnostic=True),
                 PackCellVoltDiffSensorEntity(client, self, f"bp{n}_cell_spread", const.PACK_N_CELL_VOLT_DIFF % n, enabled=False, diagnostic=True),
+                MiscSensorEntity(client, self, f"bp{n}_bal_count", const.PACK_N_CELLS_BALANCING % n, enabled=False, diagnostic=True)
+                .with_icon("mdi:scale-balance")
+                .with_state_class(SensorStateClass.MEASUREMENT),
+            ]
+            out += [
+                PackCellVoltSensorEntity(client, self, f"bp{n}_cell_{c:02d}", const.PACK_N_CELL_N_VOLT % (n, c), enabled=False, diagnostic=True)
+                for c in range(1, BP_CELLS + 1)
             ]
         # Grid-side metering (254/22 status frame): frequency + per-leg voltage/current.
         # Distinct from the PCS/inverter-output legs above — this is the grid connection.
@@ -703,6 +721,15 @@ class OceanProInverter(DeltaPro3):
             out.append(VoltSensorEntity(client, self, f"pv{i}_vol", f"PV{i} Voltage", enabled=False, diagnostic=True).with_icon("mdi:solar-panel"))
             out.append(AmpSensorEntity(client, self, f"pv{i}_amp", f"PV{i} Current", enabled=False, diagnostic=True))
         return out
+
+    @override
+    def binary_sensors(self, client: EcoflowApiClient) -> list[BinarySensorEntity]:
+        # On while that cell is being balanced — see F_BP_BAL_STA.
+        return [
+            MiscBinarySensorEntity(client, self, f"bp{n}_bal_{c:02d}", const.PACK_N_CELL_N_BALANCING % (n, c), enabled=False, diagnostic=True)
+            for n in range(1, BP_SLOTS + 1)
+            for c in range(1, BP_CELLS + 1)
+        ]
 
     @override
     def numbers(self, client: EcoflowApiClient) -> list[NumberEntity]:
@@ -966,7 +993,7 @@ class OceanProInverter(DeltaPro3):
         return True
 
     def _decode_pack_detail(self, slot: int, flat: dict[str, Any], params: dict[str, Any]) -> None:
-        """One pack's own SoC and cell voltage extremes — see BP_PACK_FIELDS."""
+        """One pack's own SoC, cell voltages and balance state — see BP_PACK_FIELDS, F_BP_BAL_STA."""
         values: dict[str, int | float] = {}
         for suffix, (field, lo, hi) in BP_PACK_FIELDS.items():
             v = _flat_num(flat, field)
@@ -978,6 +1005,20 @@ class OceanProInverter(DeltaPro3):
             values["cell_spread"] = values["cell_max"] - values["cell_min"]
         for suffix, v in values.items():
             _store_raw(params, f"bp{slot}_{suffix}", v)
+
+        cells = flat.get(P_BP_CELL_VOL)
+        if not isinstance(cells, str) or len(cells) != BP_CELLS * 8:
+            return
+        _field, lo, hi = BP_PACK_FIELDS["cell_max"]
+        for c, mv in enumerate(struct.unpack(f"<{BP_CELLS}f", bytes.fromhex(cells)), 1):
+            if lo <= mv <= hi:
+                _store_raw(params, f"bp{slot}_cell_{c:02d}", mv)
+        # A report with cell voltages but no balance field means none: protobuf may omit a zero.
+        bal = int(_flat_num(flat, F_BP_BAL_STA) or 0)
+        if 0 <= bal < 1 << BP_CELLS:
+            params[f"bp{slot}_bal_count"] = bal.bit_count()
+            for c in range(1, BP_CELLS + 1):
+                params[f"bp{slot}_bal_{c:02d}"] = bal >> (c - 1) & 1
 
     def _save_counters(self) -> None:
         """Save the per-slot counters within PACK_SAVE_DELAY_S, from the MQTT client thread.

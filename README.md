@@ -1568,7 +1568,7 @@ from Home Assistant.
 
 </p></details>
 
-<details><summary> OCEAN_PRO <i>(sensors: 130)</i> </summary>
+<details><summary> OCEAN_PRO <i>(sensors: 247, binary_sensors: 108)</i> </summary>
 <p>
 
 *Sensors*
@@ -1604,46 +1604,163 @@ from Home Assistant.
 - Pack 1 Max Cell Volts  _(disabled)_
 - Pack 1 Min Cell Volts  _(disabled)_
 - Pack 1 Cell Voltage Difference  _(disabled)_
+- Pack 1 Cells Balancing  _(disabled)_
+- Pack 1 Cell 1 Voltage  _(disabled)_
+- Pack 1 Cell 2 Voltage  _(disabled)_
+- Pack 1 Cell 3 Voltage  _(disabled)_
+- Pack 1 Cell 4 Voltage  _(disabled)_
+- Pack 1 Cell 5 Voltage  _(disabled)_
+- Pack 1 Cell 6 Voltage  _(disabled)_
+- Pack 1 Cell 7 Voltage  _(disabled)_
+- Pack 1 Cell 8 Voltage  _(disabled)_
+- Pack 1 Cell 9 Voltage  _(disabled)_
+- Pack 1 Cell 10 Voltage  _(disabled)_
+- Pack 1 Cell 11 Voltage  _(disabled)_
+- Pack 1 Cell 12 Voltage  _(disabled)_
 - Pack 2 Battery Level  _(disabled)_
 - Pack 2 Max SoC  _(disabled)_
 - Pack 2 Max Cell Volts  _(disabled)_
 - Pack 2 Min Cell Volts  _(disabled)_
 - Pack 2 Cell Voltage Difference  _(disabled)_
+- Pack 2 Cells Balancing  _(disabled)_
+- Pack 2 Cell 1 Voltage  _(disabled)_
+- Pack 2 Cell 2 Voltage  _(disabled)_
+- Pack 2 Cell 3 Voltage  _(disabled)_
+- Pack 2 Cell 4 Voltage  _(disabled)_
+- Pack 2 Cell 5 Voltage  _(disabled)_
+- Pack 2 Cell 6 Voltage  _(disabled)_
+- Pack 2 Cell 7 Voltage  _(disabled)_
+- Pack 2 Cell 8 Voltage  _(disabled)_
+- Pack 2 Cell 9 Voltage  _(disabled)_
+- Pack 2 Cell 10 Voltage  _(disabled)_
+- Pack 2 Cell 11 Voltage  _(disabled)_
+- Pack 2 Cell 12 Voltage  _(disabled)_
 - Pack 3 Battery Level  _(disabled)_
 - Pack 3 Max SoC  _(disabled)_
 - Pack 3 Max Cell Volts  _(disabled)_
 - Pack 3 Min Cell Volts  _(disabled)_
 - Pack 3 Cell Voltage Difference  _(disabled)_
+- Pack 3 Cells Balancing  _(disabled)_
+- Pack 3 Cell 1 Voltage  _(disabled)_
+- Pack 3 Cell 2 Voltage  _(disabled)_
+- Pack 3 Cell 3 Voltage  _(disabled)_
+- Pack 3 Cell 4 Voltage  _(disabled)_
+- Pack 3 Cell 5 Voltage  _(disabled)_
+- Pack 3 Cell 6 Voltage  _(disabled)_
+- Pack 3 Cell 7 Voltage  _(disabled)_
+- Pack 3 Cell 8 Voltage  _(disabled)_
+- Pack 3 Cell 9 Voltage  _(disabled)_
+- Pack 3 Cell 10 Voltage  _(disabled)_
+- Pack 3 Cell 11 Voltage  _(disabled)_
+- Pack 3 Cell 12 Voltage  _(disabled)_
 - Pack 4 Battery Level  _(disabled)_
 - Pack 4 Max SoC  _(disabled)_
 - Pack 4 Max Cell Volts  _(disabled)_
 - Pack 4 Min Cell Volts  _(disabled)_
 - Pack 4 Cell Voltage Difference  _(disabled)_
+- Pack 4 Cells Balancing  _(disabled)_
+- Pack 4 Cell 1 Voltage  _(disabled)_
+- Pack 4 Cell 2 Voltage  _(disabled)_
+- Pack 4 Cell 3 Voltage  _(disabled)_
+- Pack 4 Cell 4 Voltage  _(disabled)_
+- Pack 4 Cell 5 Voltage  _(disabled)_
+- Pack 4 Cell 6 Voltage  _(disabled)_
+- Pack 4 Cell 7 Voltage  _(disabled)_
+- Pack 4 Cell 8 Voltage  _(disabled)_
+- Pack 4 Cell 9 Voltage  _(disabled)_
+- Pack 4 Cell 10 Voltage  _(disabled)_
+- Pack 4 Cell 11 Voltage  _(disabled)_
+- Pack 4 Cell 12 Voltage  _(disabled)_
 - Pack 5 Battery Level  _(disabled)_
 - Pack 5 Max SoC  _(disabled)_
 - Pack 5 Max Cell Volts  _(disabled)_
 - Pack 5 Min Cell Volts  _(disabled)_
 - Pack 5 Cell Voltage Difference  _(disabled)_
+- Pack 5 Cells Balancing  _(disabled)_
+- Pack 5 Cell 1 Voltage  _(disabled)_
+- Pack 5 Cell 2 Voltage  _(disabled)_
+- Pack 5 Cell 3 Voltage  _(disabled)_
+- Pack 5 Cell 4 Voltage  _(disabled)_
+- Pack 5 Cell 5 Voltage  _(disabled)_
+- Pack 5 Cell 6 Voltage  _(disabled)_
+- Pack 5 Cell 7 Voltage  _(disabled)_
+- Pack 5 Cell 8 Voltage  _(disabled)_
+- Pack 5 Cell 9 Voltage  _(disabled)_
+- Pack 5 Cell 10 Voltage  _(disabled)_
+- Pack 5 Cell 11 Voltage  _(disabled)_
+- Pack 5 Cell 12 Voltage  _(disabled)_
 - Pack 6 Battery Level  _(disabled)_
 - Pack 6 Max SoC  _(disabled)_
 - Pack 6 Max Cell Volts  _(disabled)_
 - Pack 6 Min Cell Volts  _(disabled)_
 - Pack 6 Cell Voltage Difference  _(disabled)_
+- Pack 6 Cells Balancing  _(disabled)_
+- Pack 6 Cell 1 Voltage  _(disabled)_
+- Pack 6 Cell 2 Voltage  _(disabled)_
+- Pack 6 Cell 3 Voltage  _(disabled)_
+- Pack 6 Cell 4 Voltage  _(disabled)_
+- Pack 6 Cell 5 Voltage  _(disabled)_
+- Pack 6 Cell 6 Voltage  _(disabled)_
+- Pack 6 Cell 7 Voltage  _(disabled)_
+- Pack 6 Cell 8 Voltage  _(disabled)_
+- Pack 6 Cell 9 Voltage  _(disabled)_
+- Pack 6 Cell 10 Voltage  _(disabled)_
+- Pack 6 Cell 11 Voltage  _(disabled)_
+- Pack 6 Cell 12 Voltage  _(disabled)_
 - Pack 7 Battery Level  _(disabled)_
 - Pack 7 Max SoC  _(disabled)_
 - Pack 7 Max Cell Volts  _(disabled)_
 - Pack 7 Min Cell Volts  _(disabled)_
 - Pack 7 Cell Voltage Difference  _(disabled)_
+- Pack 7 Cells Balancing  _(disabled)_
+- Pack 7 Cell 1 Voltage  _(disabled)_
+- Pack 7 Cell 2 Voltage  _(disabled)_
+- Pack 7 Cell 3 Voltage  _(disabled)_
+- Pack 7 Cell 4 Voltage  _(disabled)_
+- Pack 7 Cell 5 Voltage  _(disabled)_
+- Pack 7 Cell 6 Voltage  _(disabled)_
+- Pack 7 Cell 7 Voltage  _(disabled)_
+- Pack 7 Cell 8 Voltage  _(disabled)_
+- Pack 7 Cell 9 Voltage  _(disabled)_
+- Pack 7 Cell 10 Voltage  _(disabled)_
+- Pack 7 Cell 11 Voltage  _(disabled)_
+- Pack 7 Cell 12 Voltage  _(disabled)_
 - Pack 8 Battery Level  _(disabled)_
 - Pack 8 Max SoC  _(disabled)_
 - Pack 8 Max Cell Volts  _(disabled)_
 - Pack 8 Min Cell Volts  _(disabled)_
 - Pack 8 Cell Voltage Difference  _(disabled)_
+- Pack 8 Cells Balancing  _(disabled)_
+- Pack 8 Cell 1 Voltage  _(disabled)_
+- Pack 8 Cell 2 Voltage  _(disabled)_
+- Pack 8 Cell 3 Voltage  _(disabled)_
+- Pack 8 Cell 4 Voltage  _(disabled)_
+- Pack 8 Cell 5 Voltage  _(disabled)_
+- Pack 8 Cell 6 Voltage  _(disabled)_
+- Pack 8 Cell 7 Voltage  _(disabled)_
+- Pack 8 Cell 8 Voltage  _(disabled)_
+- Pack 8 Cell 9 Voltage  _(disabled)_
+- Pack 8 Cell 10 Voltage  _(disabled)_
+- Pack 8 Cell 11 Voltage  _(disabled)_
+- Pack 8 Cell 12 Voltage  _(disabled)_
 - Pack 9 Battery Level  _(disabled)_
 - Pack 9 Max SoC  _(disabled)_
 - Pack 9 Max Cell Volts  _(disabled)_
 - Pack 9 Min Cell Volts  _(disabled)_
 - Pack 9 Cell Voltage Difference  _(disabled)_
+- Pack 9 Cells Balancing  _(disabled)_
+- Pack 9 Cell 1 Voltage  _(disabled)_
+- Pack 9 Cell 2 Voltage  _(disabled)_
+- Pack 9 Cell 3 Voltage  _(disabled)_
+- Pack 9 Cell 4 Voltage  _(disabled)_
+- Pack 9 Cell 5 Voltage  _(disabled)_
+- Pack 9 Cell 6 Voltage  _(disabled)_
+- Pack 9 Cell 7 Voltage  _(disabled)_
+- Pack 9 Cell 8 Voltage  _(disabled)_
+- Pack 9 Cell 9 Voltage  _(disabled)_
+- Pack 9 Cell 10 Voltage  _(disabled)_
+- Pack 9 Cell 11 Voltage  _(disabled)_
+- Pack 9 Cell 12 Voltage  _(disabled)_
 - Grid Frequency
 - Grid Voltage L1
 - Grid Voltage L2
@@ -1702,6 +1819,116 @@ from Home Assistant.
 - PV7 Current  _(disabled)_
 - PV8 Voltage  _(disabled)_
 - PV8 Current  _(disabled)_
+
+*Binary sensors*
+- Pack 1 Cell 1 Balancing  _(disabled)_
+- Pack 1 Cell 2 Balancing  _(disabled)_
+- Pack 1 Cell 3 Balancing  _(disabled)_
+- Pack 1 Cell 4 Balancing  _(disabled)_
+- Pack 1 Cell 5 Balancing  _(disabled)_
+- Pack 1 Cell 6 Balancing  _(disabled)_
+- Pack 1 Cell 7 Balancing  _(disabled)_
+- Pack 1 Cell 8 Balancing  _(disabled)_
+- Pack 1 Cell 9 Balancing  _(disabled)_
+- Pack 1 Cell 10 Balancing  _(disabled)_
+- Pack 1 Cell 11 Balancing  _(disabled)_
+- Pack 1 Cell 12 Balancing  _(disabled)_
+- Pack 2 Cell 1 Balancing  _(disabled)_
+- Pack 2 Cell 2 Balancing  _(disabled)_
+- Pack 2 Cell 3 Balancing  _(disabled)_
+- Pack 2 Cell 4 Balancing  _(disabled)_
+- Pack 2 Cell 5 Balancing  _(disabled)_
+- Pack 2 Cell 6 Balancing  _(disabled)_
+- Pack 2 Cell 7 Balancing  _(disabled)_
+- Pack 2 Cell 8 Balancing  _(disabled)_
+- Pack 2 Cell 9 Balancing  _(disabled)_
+- Pack 2 Cell 10 Balancing  _(disabled)_
+- Pack 2 Cell 11 Balancing  _(disabled)_
+- Pack 2 Cell 12 Balancing  _(disabled)_
+- Pack 3 Cell 1 Balancing  _(disabled)_
+- Pack 3 Cell 2 Balancing  _(disabled)_
+- Pack 3 Cell 3 Balancing  _(disabled)_
+- Pack 3 Cell 4 Balancing  _(disabled)_
+- Pack 3 Cell 5 Balancing  _(disabled)_
+- Pack 3 Cell 6 Balancing  _(disabled)_
+- Pack 3 Cell 7 Balancing  _(disabled)_
+- Pack 3 Cell 8 Balancing  _(disabled)_
+- Pack 3 Cell 9 Balancing  _(disabled)_
+- Pack 3 Cell 10 Balancing  _(disabled)_
+- Pack 3 Cell 11 Balancing  _(disabled)_
+- Pack 3 Cell 12 Balancing  _(disabled)_
+- Pack 4 Cell 1 Balancing  _(disabled)_
+- Pack 4 Cell 2 Balancing  _(disabled)_
+- Pack 4 Cell 3 Balancing  _(disabled)_
+- Pack 4 Cell 4 Balancing  _(disabled)_
+- Pack 4 Cell 5 Balancing  _(disabled)_
+- Pack 4 Cell 6 Balancing  _(disabled)_
+- Pack 4 Cell 7 Balancing  _(disabled)_
+- Pack 4 Cell 8 Balancing  _(disabled)_
+- Pack 4 Cell 9 Balancing  _(disabled)_
+- Pack 4 Cell 10 Balancing  _(disabled)_
+- Pack 4 Cell 11 Balancing  _(disabled)_
+- Pack 4 Cell 12 Balancing  _(disabled)_
+- Pack 5 Cell 1 Balancing  _(disabled)_
+- Pack 5 Cell 2 Balancing  _(disabled)_
+- Pack 5 Cell 3 Balancing  _(disabled)_
+- Pack 5 Cell 4 Balancing  _(disabled)_
+- Pack 5 Cell 5 Balancing  _(disabled)_
+- Pack 5 Cell 6 Balancing  _(disabled)_
+- Pack 5 Cell 7 Balancing  _(disabled)_
+- Pack 5 Cell 8 Balancing  _(disabled)_
+- Pack 5 Cell 9 Balancing  _(disabled)_
+- Pack 5 Cell 10 Balancing  _(disabled)_
+- Pack 5 Cell 11 Balancing  _(disabled)_
+- Pack 5 Cell 12 Balancing  _(disabled)_
+- Pack 6 Cell 1 Balancing  _(disabled)_
+- Pack 6 Cell 2 Balancing  _(disabled)_
+- Pack 6 Cell 3 Balancing  _(disabled)_
+- Pack 6 Cell 4 Balancing  _(disabled)_
+- Pack 6 Cell 5 Balancing  _(disabled)_
+- Pack 6 Cell 6 Balancing  _(disabled)_
+- Pack 6 Cell 7 Balancing  _(disabled)_
+- Pack 6 Cell 8 Balancing  _(disabled)_
+- Pack 6 Cell 9 Balancing  _(disabled)_
+- Pack 6 Cell 10 Balancing  _(disabled)_
+- Pack 6 Cell 11 Balancing  _(disabled)_
+- Pack 6 Cell 12 Balancing  _(disabled)_
+- Pack 7 Cell 1 Balancing  _(disabled)_
+- Pack 7 Cell 2 Balancing  _(disabled)_
+- Pack 7 Cell 3 Balancing  _(disabled)_
+- Pack 7 Cell 4 Balancing  _(disabled)_
+- Pack 7 Cell 5 Balancing  _(disabled)_
+- Pack 7 Cell 6 Balancing  _(disabled)_
+- Pack 7 Cell 7 Balancing  _(disabled)_
+- Pack 7 Cell 8 Balancing  _(disabled)_
+- Pack 7 Cell 9 Balancing  _(disabled)_
+- Pack 7 Cell 10 Balancing  _(disabled)_
+- Pack 7 Cell 11 Balancing  _(disabled)_
+- Pack 7 Cell 12 Balancing  _(disabled)_
+- Pack 8 Cell 1 Balancing  _(disabled)_
+- Pack 8 Cell 2 Balancing  _(disabled)_
+- Pack 8 Cell 3 Balancing  _(disabled)_
+- Pack 8 Cell 4 Balancing  _(disabled)_
+- Pack 8 Cell 5 Balancing  _(disabled)_
+- Pack 8 Cell 6 Balancing  _(disabled)_
+- Pack 8 Cell 7 Balancing  _(disabled)_
+- Pack 8 Cell 8 Balancing  _(disabled)_
+- Pack 8 Cell 9 Balancing  _(disabled)_
+- Pack 8 Cell 10 Balancing  _(disabled)_
+- Pack 8 Cell 11 Balancing  _(disabled)_
+- Pack 8 Cell 12 Balancing  _(disabled)_
+- Pack 9 Cell 1 Balancing  _(disabled)_
+- Pack 9 Cell 2 Balancing  _(disabled)_
+- Pack 9 Cell 3 Balancing  _(disabled)_
+- Pack 9 Cell 4 Balancing  _(disabled)_
+- Pack 9 Cell 5 Balancing  _(disabled)_
+- Pack 9 Cell 6 Balancing  _(disabled)_
+- Pack 9 Cell 7 Balancing  _(disabled)_
+- Pack 9 Cell 8 Balancing  _(disabled)_
+- Pack 9 Cell 9 Balancing  _(disabled)_
+- Pack 9 Cell 10 Balancing  _(disabled)_
+- Pack 9 Cell 11 Balancing  _(disabled)_
+- Pack 9 Cell 12 Balancing  _(disabled)_
 
 </p></details>
 

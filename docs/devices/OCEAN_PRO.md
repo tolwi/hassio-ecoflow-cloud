@@ -33,46 +33,163 @@
 - Pack 1 Max Cell Volts (`bp1_cell_max`)   _(disabled)_
 - Pack 1 Min Cell Volts (`bp1_cell_min`)   _(disabled)_
 - Pack 1 Cell Voltage Difference (`bp1_cell_spread`)   _(disabled)_
+- Pack 1 Cells Balancing (`bp1_bal_count`)   _(disabled)_
+- Pack 1 Cell 1 Voltage (`bp1_cell_01`)   _(disabled)_
+- Pack 1 Cell 2 Voltage (`bp1_cell_02`)   _(disabled)_
+- Pack 1 Cell 3 Voltage (`bp1_cell_03`)   _(disabled)_
+- Pack 1 Cell 4 Voltage (`bp1_cell_04`)   _(disabled)_
+- Pack 1 Cell 5 Voltage (`bp1_cell_05`)   _(disabled)_
+- Pack 1 Cell 6 Voltage (`bp1_cell_06`)   _(disabled)_
+- Pack 1 Cell 7 Voltage (`bp1_cell_07`)   _(disabled)_
+- Pack 1 Cell 8 Voltage (`bp1_cell_08`)   _(disabled)_
+- Pack 1 Cell 9 Voltage (`bp1_cell_09`)   _(disabled)_
+- Pack 1 Cell 10 Voltage (`bp1_cell_10`)   _(disabled)_
+- Pack 1 Cell 11 Voltage (`bp1_cell_11`)   _(disabled)_
+- Pack 1 Cell 12 Voltage (`bp1_cell_12`)   _(disabled)_
 - Pack 2 Battery Level (`bp2_level`)   _(disabled)_
 - Pack 2 Max SoC (`bp2_soc`)   _(disabled)_
 - Pack 2 Max Cell Volts (`bp2_cell_max`)   _(disabled)_
 - Pack 2 Min Cell Volts (`bp2_cell_min`)   _(disabled)_
 - Pack 2 Cell Voltage Difference (`bp2_cell_spread`)   _(disabled)_
+- Pack 2 Cells Balancing (`bp2_bal_count`)   _(disabled)_
+- Pack 2 Cell 1 Voltage (`bp2_cell_01`)   _(disabled)_
+- Pack 2 Cell 2 Voltage (`bp2_cell_02`)   _(disabled)_
+- Pack 2 Cell 3 Voltage (`bp2_cell_03`)   _(disabled)_
+- Pack 2 Cell 4 Voltage (`bp2_cell_04`)   _(disabled)_
+- Pack 2 Cell 5 Voltage (`bp2_cell_05`)   _(disabled)_
+- Pack 2 Cell 6 Voltage (`bp2_cell_06`)   _(disabled)_
+- Pack 2 Cell 7 Voltage (`bp2_cell_07`)   _(disabled)_
+- Pack 2 Cell 8 Voltage (`bp2_cell_08`)   _(disabled)_
+- Pack 2 Cell 9 Voltage (`bp2_cell_09`)   _(disabled)_
+- Pack 2 Cell 10 Voltage (`bp2_cell_10`)   _(disabled)_
+- Pack 2 Cell 11 Voltage (`bp2_cell_11`)   _(disabled)_
+- Pack 2 Cell 12 Voltage (`bp2_cell_12`)   _(disabled)_
 - Pack 3 Battery Level (`bp3_level`)   _(disabled)_
 - Pack 3 Max SoC (`bp3_soc`)   _(disabled)_
 - Pack 3 Max Cell Volts (`bp3_cell_max`)   _(disabled)_
 - Pack 3 Min Cell Volts (`bp3_cell_min`)   _(disabled)_
 - Pack 3 Cell Voltage Difference (`bp3_cell_spread`)   _(disabled)_
+- Pack 3 Cells Balancing (`bp3_bal_count`)   _(disabled)_
+- Pack 3 Cell 1 Voltage (`bp3_cell_01`)   _(disabled)_
+- Pack 3 Cell 2 Voltage (`bp3_cell_02`)   _(disabled)_
+- Pack 3 Cell 3 Voltage (`bp3_cell_03`)   _(disabled)_
+- Pack 3 Cell 4 Voltage (`bp3_cell_04`)   _(disabled)_
+- Pack 3 Cell 5 Voltage (`bp3_cell_05`)   _(disabled)_
+- Pack 3 Cell 6 Voltage (`bp3_cell_06`)   _(disabled)_
+- Pack 3 Cell 7 Voltage (`bp3_cell_07`)   _(disabled)_
+- Pack 3 Cell 8 Voltage (`bp3_cell_08`)   _(disabled)_
+- Pack 3 Cell 9 Voltage (`bp3_cell_09`)   _(disabled)_
+- Pack 3 Cell 10 Voltage (`bp3_cell_10`)   _(disabled)_
+- Pack 3 Cell 11 Voltage (`bp3_cell_11`)   _(disabled)_
+- Pack 3 Cell 12 Voltage (`bp3_cell_12`)   _(disabled)_
 - Pack 4 Battery Level (`bp4_level`)   _(disabled)_
 - Pack 4 Max SoC (`bp4_soc`)   _(disabled)_
 - Pack 4 Max Cell Volts (`bp4_cell_max`)   _(disabled)_
 - Pack 4 Min Cell Volts (`bp4_cell_min`)   _(disabled)_
 - Pack 4 Cell Voltage Difference (`bp4_cell_spread`)   _(disabled)_
+- Pack 4 Cells Balancing (`bp4_bal_count`)   _(disabled)_
+- Pack 4 Cell 1 Voltage (`bp4_cell_01`)   _(disabled)_
+- Pack 4 Cell 2 Voltage (`bp4_cell_02`)   _(disabled)_
+- Pack 4 Cell 3 Voltage (`bp4_cell_03`)   _(disabled)_
+- Pack 4 Cell 4 Voltage (`bp4_cell_04`)   _(disabled)_
+- Pack 4 Cell 5 Voltage (`bp4_cell_05`)   _(disabled)_
+- Pack 4 Cell 6 Voltage (`bp4_cell_06`)   _(disabled)_
+- Pack 4 Cell 7 Voltage (`bp4_cell_07`)   _(disabled)_
+- Pack 4 Cell 8 Voltage (`bp4_cell_08`)   _(disabled)_
+- Pack 4 Cell 9 Voltage (`bp4_cell_09`)   _(disabled)_
+- Pack 4 Cell 10 Voltage (`bp4_cell_10`)   _(disabled)_
+- Pack 4 Cell 11 Voltage (`bp4_cell_11`)   _(disabled)_
+- Pack 4 Cell 12 Voltage (`bp4_cell_12`)   _(disabled)_
 - Pack 5 Battery Level (`bp5_level`)   _(disabled)_
 - Pack 5 Max SoC (`bp5_soc`)   _(disabled)_
 - Pack 5 Max Cell Volts (`bp5_cell_max`)   _(disabled)_
 - Pack 5 Min Cell Volts (`bp5_cell_min`)   _(disabled)_
 - Pack 5 Cell Voltage Difference (`bp5_cell_spread`)   _(disabled)_
+- Pack 5 Cells Balancing (`bp5_bal_count`)   _(disabled)_
+- Pack 5 Cell 1 Voltage (`bp5_cell_01`)   _(disabled)_
+- Pack 5 Cell 2 Voltage (`bp5_cell_02`)   _(disabled)_
+- Pack 5 Cell 3 Voltage (`bp5_cell_03`)   _(disabled)_
+- Pack 5 Cell 4 Voltage (`bp5_cell_04`)   _(disabled)_
+- Pack 5 Cell 5 Voltage (`bp5_cell_05`)   _(disabled)_
+- Pack 5 Cell 6 Voltage (`bp5_cell_06`)   _(disabled)_
+- Pack 5 Cell 7 Voltage (`bp5_cell_07`)   _(disabled)_
+- Pack 5 Cell 8 Voltage (`bp5_cell_08`)   _(disabled)_
+- Pack 5 Cell 9 Voltage (`bp5_cell_09`)   _(disabled)_
+- Pack 5 Cell 10 Voltage (`bp5_cell_10`)   _(disabled)_
+- Pack 5 Cell 11 Voltage (`bp5_cell_11`)   _(disabled)_
+- Pack 5 Cell 12 Voltage (`bp5_cell_12`)   _(disabled)_
 - Pack 6 Battery Level (`bp6_level`)   _(disabled)_
 - Pack 6 Max SoC (`bp6_soc`)   _(disabled)_
 - Pack 6 Max Cell Volts (`bp6_cell_max`)   _(disabled)_
 - Pack 6 Min Cell Volts (`bp6_cell_min`)   _(disabled)_
 - Pack 6 Cell Voltage Difference (`bp6_cell_spread`)   _(disabled)_
+- Pack 6 Cells Balancing (`bp6_bal_count`)   _(disabled)_
+- Pack 6 Cell 1 Voltage (`bp6_cell_01`)   _(disabled)_
+- Pack 6 Cell 2 Voltage (`bp6_cell_02`)   _(disabled)_
+- Pack 6 Cell 3 Voltage (`bp6_cell_03`)   _(disabled)_
+- Pack 6 Cell 4 Voltage (`bp6_cell_04`)   _(disabled)_
+- Pack 6 Cell 5 Voltage (`bp6_cell_05`)   _(disabled)_
+- Pack 6 Cell 6 Voltage (`bp6_cell_06`)   _(disabled)_
+- Pack 6 Cell 7 Voltage (`bp6_cell_07`)   _(disabled)_
+- Pack 6 Cell 8 Voltage (`bp6_cell_08`)   _(disabled)_
+- Pack 6 Cell 9 Voltage (`bp6_cell_09`)   _(disabled)_
+- Pack 6 Cell 10 Voltage (`bp6_cell_10`)   _(disabled)_
+- Pack 6 Cell 11 Voltage (`bp6_cell_11`)   _(disabled)_
+- Pack 6 Cell 12 Voltage (`bp6_cell_12`)   _(disabled)_
 - Pack 7 Battery Level (`bp7_level`)   _(disabled)_
 - Pack 7 Max SoC (`bp7_soc`)   _(disabled)_
 - Pack 7 Max Cell Volts (`bp7_cell_max`)   _(disabled)_
 - Pack 7 Min Cell Volts (`bp7_cell_min`)   _(disabled)_
 - Pack 7 Cell Voltage Difference (`bp7_cell_spread`)   _(disabled)_
+- Pack 7 Cells Balancing (`bp7_bal_count`)   _(disabled)_
+- Pack 7 Cell 1 Voltage (`bp7_cell_01`)   _(disabled)_
+- Pack 7 Cell 2 Voltage (`bp7_cell_02`)   _(disabled)_
+- Pack 7 Cell 3 Voltage (`bp7_cell_03`)   _(disabled)_
+- Pack 7 Cell 4 Voltage (`bp7_cell_04`)   _(disabled)_
+- Pack 7 Cell 5 Voltage (`bp7_cell_05`)   _(disabled)_
+- Pack 7 Cell 6 Voltage (`bp7_cell_06`)   _(disabled)_
+- Pack 7 Cell 7 Voltage (`bp7_cell_07`)   _(disabled)_
+- Pack 7 Cell 8 Voltage (`bp7_cell_08`)   _(disabled)_
+- Pack 7 Cell 9 Voltage (`bp7_cell_09`)   _(disabled)_
+- Pack 7 Cell 10 Voltage (`bp7_cell_10`)   _(disabled)_
+- Pack 7 Cell 11 Voltage (`bp7_cell_11`)   _(disabled)_
+- Pack 7 Cell 12 Voltage (`bp7_cell_12`)   _(disabled)_
 - Pack 8 Battery Level (`bp8_level`)   _(disabled)_
 - Pack 8 Max SoC (`bp8_soc`)   _(disabled)_
 - Pack 8 Max Cell Volts (`bp8_cell_max`)   _(disabled)_
 - Pack 8 Min Cell Volts (`bp8_cell_min`)   _(disabled)_
 - Pack 8 Cell Voltage Difference (`bp8_cell_spread`)   _(disabled)_
+- Pack 8 Cells Balancing (`bp8_bal_count`)   _(disabled)_
+- Pack 8 Cell 1 Voltage (`bp8_cell_01`)   _(disabled)_
+- Pack 8 Cell 2 Voltage (`bp8_cell_02`)   _(disabled)_
+- Pack 8 Cell 3 Voltage (`bp8_cell_03`)   _(disabled)_
+- Pack 8 Cell 4 Voltage (`bp8_cell_04`)   _(disabled)_
+- Pack 8 Cell 5 Voltage (`bp8_cell_05`)   _(disabled)_
+- Pack 8 Cell 6 Voltage (`bp8_cell_06`)   _(disabled)_
+- Pack 8 Cell 7 Voltage (`bp8_cell_07`)   _(disabled)_
+- Pack 8 Cell 8 Voltage (`bp8_cell_08`)   _(disabled)_
+- Pack 8 Cell 9 Voltage (`bp8_cell_09`)   _(disabled)_
+- Pack 8 Cell 10 Voltage (`bp8_cell_10`)   _(disabled)_
+- Pack 8 Cell 11 Voltage (`bp8_cell_11`)   _(disabled)_
+- Pack 8 Cell 12 Voltage (`bp8_cell_12`)   _(disabled)_
 - Pack 9 Battery Level (`bp9_level`)   _(disabled)_
 - Pack 9 Max SoC (`bp9_soc`)   _(disabled)_
 - Pack 9 Max Cell Volts (`bp9_cell_max`)   _(disabled)_
 - Pack 9 Min Cell Volts (`bp9_cell_min`)   _(disabled)_
 - Pack 9 Cell Voltage Difference (`bp9_cell_spread`)   _(disabled)_
+- Pack 9 Cells Balancing (`bp9_bal_count`)   _(disabled)_
+- Pack 9 Cell 1 Voltage (`bp9_cell_01`)   _(disabled)_
+- Pack 9 Cell 2 Voltage (`bp9_cell_02`)   _(disabled)_
+- Pack 9 Cell 3 Voltage (`bp9_cell_03`)   _(disabled)_
+- Pack 9 Cell 4 Voltage (`bp9_cell_04`)   _(disabled)_
+- Pack 9 Cell 5 Voltage (`bp9_cell_05`)   _(disabled)_
+- Pack 9 Cell 6 Voltage (`bp9_cell_06`)   _(disabled)_
+- Pack 9 Cell 7 Voltage (`bp9_cell_07`)   _(disabled)_
+- Pack 9 Cell 8 Voltage (`bp9_cell_08`)   _(disabled)_
+- Pack 9 Cell 9 Voltage (`bp9_cell_09`)   _(disabled)_
+- Pack 9 Cell 10 Voltage (`bp9_cell_10`)   _(disabled)_
+- Pack 9 Cell 11 Voltage (`bp9_cell_11`)   _(disabled)_
+- Pack 9 Cell 12 Voltage (`bp9_cell_12`)   _(disabled)_
 - Grid Frequency (`grid_freq`)
 - Grid Voltage L1 (`grid_voltage_l1`)
 - Grid Voltage L2 (`grid_voltage_l2`)
@@ -131,5 +248,115 @@
 - PV7 Current (`pv7_amp`)   _(disabled)_
 - PV8 Voltage (`pv8_vol`)   _(disabled)_
 - PV8 Current (`pv8_amp`)   _(disabled)_
+
+*Binary sensors*
+- Pack 1 Cell 1 Balancing (`bp1_bal_01`)   _(disabled)_
+- Pack 1 Cell 2 Balancing (`bp1_bal_02`)   _(disabled)_
+- Pack 1 Cell 3 Balancing (`bp1_bal_03`)   _(disabled)_
+- Pack 1 Cell 4 Balancing (`bp1_bal_04`)   _(disabled)_
+- Pack 1 Cell 5 Balancing (`bp1_bal_05`)   _(disabled)_
+- Pack 1 Cell 6 Balancing (`bp1_bal_06`)   _(disabled)_
+- Pack 1 Cell 7 Balancing (`bp1_bal_07`)   _(disabled)_
+- Pack 1 Cell 8 Balancing (`bp1_bal_08`)   _(disabled)_
+- Pack 1 Cell 9 Balancing (`bp1_bal_09`)   _(disabled)_
+- Pack 1 Cell 10 Balancing (`bp1_bal_10`)   _(disabled)_
+- Pack 1 Cell 11 Balancing (`bp1_bal_11`)   _(disabled)_
+- Pack 1 Cell 12 Balancing (`bp1_bal_12`)   _(disabled)_
+- Pack 2 Cell 1 Balancing (`bp2_bal_01`)   _(disabled)_
+- Pack 2 Cell 2 Balancing (`bp2_bal_02`)   _(disabled)_
+- Pack 2 Cell 3 Balancing (`bp2_bal_03`)   _(disabled)_
+- Pack 2 Cell 4 Balancing (`bp2_bal_04`)   _(disabled)_
+- Pack 2 Cell 5 Balancing (`bp2_bal_05`)   _(disabled)_
+- Pack 2 Cell 6 Balancing (`bp2_bal_06`)   _(disabled)_
+- Pack 2 Cell 7 Balancing (`bp2_bal_07`)   _(disabled)_
+- Pack 2 Cell 8 Balancing (`bp2_bal_08`)   _(disabled)_
+- Pack 2 Cell 9 Balancing (`bp2_bal_09`)   _(disabled)_
+- Pack 2 Cell 10 Balancing (`bp2_bal_10`)   _(disabled)_
+- Pack 2 Cell 11 Balancing (`bp2_bal_11`)   _(disabled)_
+- Pack 2 Cell 12 Balancing (`bp2_bal_12`)   _(disabled)_
+- Pack 3 Cell 1 Balancing (`bp3_bal_01`)   _(disabled)_
+- Pack 3 Cell 2 Balancing (`bp3_bal_02`)   _(disabled)_
+- Pack 3 Cell 3 Balancing (`bp3_bal_03`)   _(disabled)_
+- Pack 3 Cell 4 Balancing (`bp3_bal_04`)   _(disabled)_
+- Pack 3 Cell 5 Balancing (`bp3_bal_05`)   _(disabled)_
+- Pack 3 Cell 6 Balancing (`bp3_bal_06`)   _(disabled)_
+- Pack 3 Cell 7 Balancing (`bp3_bal_07`)   _(disabled)_
+- Pack 3 Cell 8 Balancing (`bp3_bal_08`)   _(disabled)_
+- Pack 3 Cell 9 Balancing (`bp3_bal_09`)   _(disabled)_
+- Pack 3 Cell 10 Balancing (`bp3_bal_10`)   _(disabled)_
+- Pack 3 Cell 11 Balancing (`bp3_bal_11`)   _(disabled)_
+- Pack 3 Cell 12 Balancing (`bp3_bal_12`)   _(disabled)_
+- Pack 4 Cell 1 Balancing (`bp4_bal_01`)   _(disabled)_
+- Pack 4 Cell 2 Balancing (`bp4_bal_02`)   _(disabled)_
+- Pack 4 Cell 3 Balancing (`bp4_bal_03`)   _(disabled)_
+- Pack 4 Cell 4 Balancing (`bp4_bal_04`)   _(disabled)_
+- Pack 4 Cell 5 Balancing (`bp4_bal_05`)   _(disabled)_
+- Pack 4 Cell 6 Balancing (`bp4_bal_06`)   _(disabled)_
+- Pack 4 Cell 7 Balancing (`bp4_bal_07`)   _(disabled)_
+- Pack 4 Cell 8 Balancing (`bp4_bal_08`)   _(disabled)_
+- Pack 4 Cell 9 Balancing (`bp4_bal_09`)   _(disabled)_
+- Pack 4 Cell 10 Balancing (`bp4_bal_10`)   _(disabled)_
+- Pack 4 Cell 11 Balancing (`bp4_bal_11`)   _(disabled)_
+- Pack 4 Cell 12 Balancing (`bp4_bal_12`)   _(disabled)_
+- Pack 5 Cell 1 Balancing (`bp5_bal_01`)   _(disabled)_
+- Pack 5 Cell 2 Balancing (`bp5_bal_02`)   _(disabled)_
+- Pack 5 Cell 3 Balancing (`bp5_bal_03`)   _(disabled)_
+- Pack 5 Cell 4 Balancing (`bp5_bal_04`)   _(disabled)_
+- Pack 5 Cell 5 Balancing (`bp5_bal_05`)   _(disabled)_
+- Pack 5 Cell 6 Balancing (`bp5_bal_06`)   _(disabled)_
+- Pack 5 Cell 7 Balancing (`bp5_bal_07`)   _(disabled)_
+- Pack 5 Cell 8 Balancing (`bp5_bal_08`)   _(disabled)_
+- Pack 5 Cell 9 Balancing (`bp5_bal_09`)   _(disabled)_
+- Pack 5 Cell 10 Balancing (`bp5_bal_10`)   _(disabled)_
+- Pack 5 Cell 11 Balancing (`bp5_bal_11`)   _(disabled)_
+- Pack 5 Cell 12 Balancing (`bp5_bal_12`)   _(disabled)_
+- Pack 6 Cell 1 Balancing (`bp6_bal_01`)   _(disabled)_
+- Pack 6 Cell 2 Balancing (`bp6_bal_02`)   _(disabled)_
+- Pack 6 Cell 3 Balancing (`bp6_bal_03`)   _(disabled)_
+- Pack 6 Cell 4 Balancing (`bp6_bal_04`)   _(disabled)_
+- Pack 6 Cell 5 Balancing (`bp6_bal_05`)   _(disabled)_
+- Pack 6 Cell 6 Balancing (`bp6_bal_06`)   _(disabled)_
+- Pack 6 Cell 7 Balancing (`bp6_bal_07`)   _(disabled)_
+- Pack 6 Cell 8 Balancing (`bp6_bal_08`)   _(disabled)_
+- Pack 6 Cell 9 Balancing (`bp6_bal_09`)   _(disabled)_
+- Pack 6 Cell 10 Balancing (`bp6_bal_10`)   _(disabled)_
+- Pack 6 Cell 11 Balancing (`bp6_bal_11`)   _(disabled)_
+- Pack 6 Cell 12 Balancing (`bp6_bal_12`)   _(disabled)_
+- Pack 7 Cell 1 Balancing (`bp7_bal_01`)   _(disabled)_
+- Pack 7 Cell 2 Balancing (`bp7_bal_02`)   _(disabled)_
+- Pack 7 Cell 3 Balancing (`bp7_bal_03`)   _(disabled)_
+- Pack 7 Cell 4 Balancing (`bp7_bal_04`)   _(disabled)_
+- Pack 7 Cell 5 Balancing (`bp7_bal_05`)   _(disabled)_
+- Pack 7 Cell 6 Balancing (`bp7_bal_06`)   _(disabled)_
+- Pack 7 Cell 7 Balancing (`bp7_bal_07`)   _(disabled)_
+- Pack 7 Cell 8 Balancing (`bp7_bal_08`)   _(disabled)_
+- Pack 7 Cell 9 Balancing (`bp7_bal_09`)   _(disabled)_
+- Pack 7 Cell 10 Balancing (`bp7_bal_10`)   _(disabled)_
+- Pack 7 Cell 11 Balancing (`bp7_bal_11`)   _(disabled)_
+- Pack 7 Cell 12 Balancing (`bp7_bal_12`)   _(disabled)_
+- Pack 8 Cell 1 Balancing (`bp8_bal_01`)   _(disabled)_
+- Pack 8 Cell 2 Balancing (`bp8_bal_02`)   _(disabled)_
+- Pack 8 Cell 3 Balancing (`bp8_bal_03`)   _(disabled)_
+- Pack 8 Cell 4 Balancing (`bp8_bal_04`)   _(disabled)_
+- Pack 8 Cell 5 Balancing (`bp8_bal_05`)   _(disabled)_
+- Pack 8 Cell 6 Balancing (`bp8_bal_06`)   _(disabled)_
+- Pack 8 Cell 7 Balancing (`bp8_bal_07`)   _(disabled)_
+- Pack 8 Cell 8 Balancing (`bp8_bal_08`)   _(disabled)_
+- Pack 8 Cell 9 Balancing (`bp8_bal_09`)   _(disabled)_
+- Pack 8 Cell 10 Balancing (`bp8_bal_10`)   _(disabled)_
+- Pack 8 Cell 11 Balancing (`bp8_bal_11`)   _(disabled)_
+- Pack 8 Cell 12 Balancing (`bp8_bal_12`)   _(disabled)_
+- Pack 9 Cell 1 Balancing (`bp9_bal_01`)   _(disabled)_
+- Pack 9 Cell 2 Balancing (`bp9_bal_02`)   _(disabled)_
+- Pack 9 Cell 3 Balancing (`bp9_bal_03`)   _(disabled)_
+- Pack 9 Cell 4 Balancing (`bp9_bal_04`)   _(disabled)_
+- Pack 9 Cell 5 Balancing (`bp9_bal_05`)   _(disabled)_
+- Pack 9 Cell 6 Balancing (`bp9_bal_06`)   _(disabled)_
+- Pack 9 Cell 7 Balancing (`bp9_bal_07`)   _(disabled)_
+- Pack 9 Cell 8 Balancing (`bp9_bal_08`)   _(disabled)_
+- Pack 9 Cell 9 Balancing (`bp9_bal_09`)   _(disabled)_
+- Pack 9 Cell 10 Balancing (`bp9_bal_10`)   _(disabled)_
+- Pack 9 Cell 11 Balancing (`bp9_bal_11`)   _(disabled)_
+- Pack 9 Cell 12 Balancing (`bp9_bal_12`)   _(disabled)_
 
 
