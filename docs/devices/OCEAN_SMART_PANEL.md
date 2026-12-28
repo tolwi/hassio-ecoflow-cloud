@@ -140,6 +140,87 @@
 - Grid Power (`shp_grid_pwr`)
 - Grid Import Power (`ocean_grid_import_pwr`) (energy:  _[Device Name]_ Grid Import Energy)
 - Grid Export Power (`ocean_grid_export_pwr`) (energy:  _[Device Name]_ Grid Export Energy)
+- Third-Party Inverter Power (`shp_ext_pv_pwr`) (energy:  _[Device Name]_ Third-Party Inverter Energy)
+- Circuit 1 Net Power (`ch_1_net`)   _(disabled)_
+- Circuit 1 Export Power (`ch_1_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 1 Export Energy)
+- Circuit 2 Net Power (`ch_2_net`)   _(disabled)_
+- Circuit 2 Export Power (`ch_2_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 2 Export Energy)
+- Circuit 3 Net Power (`ch_3_net`)   _(disabled)_
+- Circuit 3 Export Power (`ch_3_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 3 Export Energy)
+- Circuit 4 Net Power (`ch_4_net`)   _(disabled)_
+- Circuit 4 Export Power (`ch_4_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 4 Export Energy)
+- Circuit 5 Net Power (`ch_5_net`)   _(disabled)_
+- Circuit 5 Export Power (`ch_5_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 5 Export Energy)
+- Circuit 6 Net Power (`ch_6_net`)   _(disabled)_
+- Circuit 6 Export Power (`ch_6_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 6 Export Energy)
+- Circuit 7 Net Power (`ch_7_net`)   _(disabled)_
+- Circuit 7 Export Power (`ch_7_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 7 Export Energy)
+- Circuit 8 Net Power (`ch_8_net`)   _(disabled)_
+- Circuit 8 Export Power (`ch_8_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 8 Export Energy)
+- Circuit 9 Net Power (`ch_9_net`)   _(disabled)_
+- Circuit 9 Export Power (`ch_9_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 9 Export Energy)
+- Circuit 10 Net Power (`ch_10_net`)   _(disabled)_
+- Circuit 10 Export Power (`ch_10_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 10 Export Energy)
+- Circuit 11 Net Power (`ch_11_net`)   _(disabled)_
+- Circuit 11 Export Power (`ch_11_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 11 Export Energy)
+- Circuit 12 Net Power (`ch_12_net`)   _(disabled)_
+- Circuit 12 Export Power (`ch_12_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 12 Export Energy)
+- Circuit 13 Net Power (`ch_13_net`)   _(disabled)_
+- Circuit 13 Export Power (`ch_13_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 13 Export Energy)
+- Circuit 14 Net Power (`ch_14_net`)   _(disabled)_
+- Circuit 14 Export Power (`ch_14_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 14 Export Energy)
+- Circuit 15 Net Power (`ch_15_net`)   _(disabled)_
+- Circuit 15 Export Power (`ch_15_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 15 Export Energy)
+- Circuit 16 Net Power (`ch_16_net`)   _(disabled)_
+- Circuit 16 Export Power (`ch_16_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 16 Export Energy)
+- Circuit 17 Net Power (`ch_17_net`)   _(disabled)_
+- Circuit 17 Export Power (`ch_17_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 17 Export Energy)
+- Circuit 18 Net Power (`ch_18_net`)   _(disabled)_
+- Circuit 18 Export Power (`ch_18_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 18 Export Energy)
+- Circuit 19 Net Power (`ch_19_net`)   _(disabled)_
+- Circuit 19 Export Power (`ch_19_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 19 Export Energy)
+- Circuit 20 Net Power (`ch_20_net`)   _(disabled)_
+- Circuit 20 Export Power (`ch_20_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 20 Export Energy)
+- Circuit 21 Net Power (`ch_21_net`)   _(disabled)_
+- Circuit 21 Export Power (`ch_21_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 21 Export Energy)
+- Circuit 22 Net Power (`ch_22_net`)   _(disabled)_
+- Circuit 22 Export Power (`ch_22_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 22 Export Energy)
+- Circuit 23 Net Power (`ch_23_net`)   _(disabled)_
+- Circuit 23 Export Power (`ch_23_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 23 Export Energy)
+- Circuit 24 Net Power (`ch_24_net`)   _(disabled)_
+- Circuit 24 Export Power (`ch_24_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 24 Export Energy)
+- Circuit 25 Net Power (`ch_25_net`)   _(disabled)_
+- Circuit 25 Export Power (`ch_25_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 25 Export Energy)
+- Circuit 26 Net Power (`ch_26_net`)   _(disabled)_
+- Circuit 26 Export Power (`ch_26_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 26 Export Energy)
+- Circuit 27 Net Power (`ch_27_net`)   _(disabled)_
+- Circuit 27 Export Power (`ch_27_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 27 Export Energy)
+- Circuit 28 Net Power (`ch_28_net`)   _(disabled)_
+- Circuit 28 Export Power (`ch_28_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 28 Export Energy)
+- Circuit 29 Net Power (`ch_29_net`)   _(disabled)_
+- Circuit 29 Export Power (`ch_29_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 29 Export Energy)
+- Circuit 30 Net Power (`ch_30_net`)   _(disabled)_
+- Circuit 30 Export Power (`ch_30_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 30 Export Energy)
+- Circuit 31 Net Power (`ch_31_net`)   _(disabled)_
+- Circuit 31 Export Power (`ch_31_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 31 Export Energy)
+- Circuit 32 Net Power (`ch_32_net`)   _(disabled)_
+- Circuit 32 Export Power (`ch_32_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 32 Export Energy)
+- Circuit 33 Net Power (`ch_33_net`)   _(disabled)_
+- Circuit 33 Export Power (`ch_33_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 33 Export Energy)
+- Circuit 34 Net Power (`ch_34_net`)   _(disabled)_
+- Circuit 34 Export Power (`ch_34_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 34 Export Energy)
+- Circuit 35 Net Power (`ch_35_net`)   _(disabled)_
+- Circuit 35 Export Power (`ch_35_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 35 Export Energy)
+- Circuit 36 Net Power (`ch_36_net`)   _(disabled)_
+- Circuit 36 Export Power (`ch_36_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 36 Export Energy)
+- Circuit 37 Net Power (`ch_37_net`)   _(disabled)_
+- Circuit 37 Export Power (`ch_37_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 37 Export Energy)
+- Circuit 38 Net Power (`ch_38_net`)   _(disabled)_
+- Circuit 38 Export Power (`ch_38_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 38 Export Energy)
+- Circuit 39 Net Power (`ch_39_net`)   _(disabled)_
+- Circuit 39 Export Power (`ch_39_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 39 Export Energy)
+- Circuit 40 Net Power (`ch_40_net`)   _(disabled)_
+- Circuit 40 Export Power (`ch_40_exp`)   _(disabled)_ (energy:  _[Device Name]_ Circuit 40 Export Energy)
 - Grid L1 Reactive Power (`grid_meter_964`)   _(disabled)_
 - Grid L2 Reactive Power (`grid_meter_965`)   _(disabled)_
 - Grid L1 Apparent Power (`grid_meter_966`)   _(disabled)_

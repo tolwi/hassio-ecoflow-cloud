@@ -21,6 +21,7 @@
 - Charge Remaining Time (`cms_chg_rem_time`)
 - Discharge Remaining Time (`cms_dsg_rem_time`)
 - Battery Power (`ocean_batt_pwr`)
+- Generator Input Limit (`generator_pow_setting`)   _(disabled)_
 - PCS Phase A Voltage (`pcsA_voltage`)
 - PCS Phase A Current (`pcsA_current`)
 - PCS Phase A Power (`pcsA_power`)
