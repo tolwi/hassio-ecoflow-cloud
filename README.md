@@ -1372,7 +1372,7 @@ from Home Assistant.
 
 </p></details>
 
-<details><summary> OCEAN_SMART_PANEL <i>(sensors: 143, binary_sensors: 44)</i> </summary>
+<details><summary> OCEAN_SMART_PANEL <i>(sensors: 224, binary_sensors: 44)</i> </summary>
 <p>
 
 *Sensors*
@@ -1515,6 +1515,87 @@ from Home Assistant.
 - Grid Power
 - Grid Import Power (energy:  _[Device Name]_ Grid Import Energy)
 - Grid Export Power (energy:  _[Device Name]_ Grid Export Energy)
+- Third-Party Inverter Power (energy:  _[Device Name]_ Third-Party Inverter Energy)
+- Circuit 1 Net Power  _(disabled)_
+- Circuit 1 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 1 Export Energy)
+- Circuit 2 Net Power  _(disabled)_
+- Circuit 2 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 2 Export Energy)
+- Circuit 3 Net Power  _(disabled)_
+- Circuit 3 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 3 Export Energy)
+- Circuit 4 Net Power  _(disabled)_
+- Circuit 4 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 4 Export Energy)
+- Circuit 5 Net Power  _(disabled)_
+- Circuit 5 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 5 Export Energy)
+- Circuit 6 Net Power  _(disabled)_
+- Circuit 6 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 6 Export Energy)
+- Circuit 7 Net Power  _(disabled)_
+- Circuit 7 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 7 Export Energy)
+- Circuit 8 Net Power  _(disabled)_
+- Circuit 8 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 8 Export Energy)
+- Circuit 9 Net Power  _(disabled)_
+- Circuit 9 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 9 Export Energy)
+- Circuit 10 Net Power  _(disabled)_
+- Circuit 10 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 10 Export Energy)
+- Circuit 11 Net Power  _(disabled)_
+- Circuit 11 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 11 Export Energy)
+- Circuit 12 Net Power  _(disabled)_
+- Circuit 12 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 12 Export Energy)
+- Circuit 13 Net Power  _(disabled)_
+- Circuit 13 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 13 Export Energy)
+- Circuit 14 Net Power  _(disabled)_
+- Circuit 14 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 14 Export Energy)
+- Circuit 15 Net Power  _(disabled)_
+- Circuit 15 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 15 Export Energy)
+- Circuit 16 Net Power  _(disabled)_
+- Circuit 16 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 16 Export Energy)
+- Circuit 17 Net Power  _(disabled)_
+- Circuit 17 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 17 Export Energy)
+- Circuit 18 Net Power  _(disabled)_
+- Circuit 18 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 18 Export Energy)
+- Circuit 19 Net Power  _(disabled)_
+- Circuit 19 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 19 Export Energy)
+- Circuit 20 Net Power  _(disabled)_
+- Circuit 20 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 20 Export Energy)
+- Circuit 21 Net Power  _(disabled)_
+- Circuit 21 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 21 Export Energy)
+- Circuit 22 Net Power  _(disabled)_
+- Circuit 22 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 22 Export Energy)
+- Circuit 23 Net Power  _(disabled)_
+- Circuit 23 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 23 Export Energy)
+- Circuit 24 Net Power  _(disabled)_
+- Circuit 24 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 24 Export Energy)
+- Circuit 25 Net Power  _(disabled)_
+- Circuit 25 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 25 Export Energy)
+- Circuit 26 Net Power  _(disabled)_
+- Circuit 26 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 26 Export Energy)
+- Circuit 27 Net Power  _(disabled)_
+- Circuit 27 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 27 Export Energy)
+- Circuit 28 Net Power  _(disabled)_
+- Circuit 28 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 28 Export Energy)
+- Circuit 29 Net Power  _(disabled)_
+- Circuit 29 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 29 Export Energy)
+- Circuit 30 Net Power  _(disabled)_
+- Circuit 30 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 30 Export Energy)
+- Circuit 31 Net Power  _(disabled)_
+- Circuit 31 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 31 Export Energy)
+- Circuit 32 Net Power  _(disabled)_
+- Circuit 32 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 32 Export Energy)
+- Circuit 33 Net Power  _(disabled)_
+- Circuit 33 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 33 Export Energy)
+- Circuit 34 Net Power  _(disabled)_
+- Circuit 34 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 34 Export Energy)
+- Circuit 35 Net Power  _(disabled)_
+- Circuit 35 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 35 Export Energy)
+- Circuit 36 Net Power  _(disabled)_
+- Circuit 36 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 36 Export Energy)
+- Circuit 37 Net Power  _(disabled)_
+- Circuit 37 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 37 Export Energy)
+- Circuit 38 Net Power  _(disabled)_
+- Circuit 38 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 38 Export Energy)
+- Circuit 39 Net Power  _(disabled)_
+- Circuit 39 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 39 Export Energy)
+- Circuit 40 Net Power  _(disabled)_
+- Circuit 40 Export Power  _(disabled)_ (energy:  _[Device Name]_ Circuit 40 Export Energy)
 - Grid L1 Reactive Power  _(disabled)_
 - Grid L2 Reactive Power  _(disabled)_
 - Grid L1 Apparent Power  _(disabled)_
@@ -1568,7 +1649,7 @@ from Home Assistant.
 
 </p></details>
 
-<details><summary> OCEAN_PRO <i>(sensors: 85)</i> </summary>
+<details><summary> OCEAN_PRO <i>(sensors: 86)</i> </summary>
 <p>
 
 *Sensors*
@@ -1592,6 +1673,7 @@ from Home Assistant.
 - Charge Remaining Time
 - Discharge Remaining Time
 - Battery Power
+- Generator Input Limit  _(disabled)_
 - PCS Phase A Voltage
 - PCS Phase A Current
 - PCS Phase A Power

@@ -39,9 +39,12 @@ from custom_components.ecoflow_cloud.binary_sensor import MiscBinarySensorEntity
 from custom_components.ecoflow_cloud.devices import const
 from custom_components.ecoflow_cloud.devices.internal.delta_pro_3 import DeltaPro3
 from custom_components.ecoflow_cloud.devices.internal.smart_home_panel_3 import (
+    F_LOAD_PWR,
     WIRE_F32,
+    WIRE_LEN,
     WIRE_VARINT,
     FieldMap,
+    NamedCircuitWatts,
     SmartHomePanel3,
     _CircuitNamed,
     _first,
@@ -203,6 +206,9 @@ PACK_SAVE_DELAY_S = 60
 # the online count (see _decode_battery_pack).
 F_BATT_ENERGY = {"cms_batt_store_energy": 1682, "cms_batt_full_energy": 462}  # Wh
 F_BP_ONLINE_CNT = 1472  # cms_bp_online_cnt
+# Portable generator input limit set in the app, W (portable_generator_pow_setting), HR51 254/21.
+# The panel sends a field of the same number, but it kept 1000 while the inverter had 1800.
+F_GENERATOR_POW_SETTING = 544
 # Charge/discharge remaining time in minutes (cms_chg_rem_time / cms_dsg_rem_time, 254/21 fields
 # 269/268, decoded by the Delta Pro 3 parent). Each is an estimate only while the battery is
 # actually doing that — cms_chg_dsg_state (282): 0 idle, 1 discharging, 2 charging. Otherwise it
@@ -315,6 +321,13 @@ CIRCUIT_ON_SUBFIELD = 1
 # (see GRID_METER_FIELDS). About 1 panel frame in 30 carries 958/959 without these, so the leg
 # current is read from these alone rather than from both.
 F_CT_CURRENT = {"shp_grid_l1_amp": 1485, "shp_grid_l2_amp": 1486}
+# Power from circuits the EcoFlow Pro app marks "Third-party solar inverter": HR61 254/21 field
+# 639 (pow_get_sum_third_party_inv), W. It came with home load in all 50 full frames of a capture
+# with an AC-coupled micro inverter running, equal to that 240 V circuit's own backfeed within a
+# few watts, and the panel's solar total (517) less this field gave the inverter's own 517.
+# pow_exter_pv_inv_in_w (811) reads about the same but is missing from ~1 full frame in 20, so
+# there an absent value cannot be told from 0.
+F_THIRD_PARTY_INV_PWR = 639
 CT_UNUSED = 0xFFFFFF  # "no CT" value; the inverter carries it on these field numbers
 
 
@@ -425,6 +438,10 @@ class OceanPanel(SmartHomePanel3):
     Grid Power is signed here (+ import / - export): unlike a Delta Pro 3 behind an SHP3,
     an OCEAN Pro exports solar. Its energy is therefore integrated as separate import and
     export totals rather than one net total — see _decode_flows.
+
+    Circuits can feed power back too (the inverter's own, or a micro inverter on a branch), which
+    the inherited circuit power clamps to 0. Net and export power per circuit keep it — see
+    _decode_circuits.
     """
 
     CIRCUITS = OCEAN_PANEL_CIRCUITS
@@ -451,6 +468,18 @@ class OceanPanel(SmartHomePanel3):
             InWattsSensorEntity(client, self, "shp_grid_pwr", "Grid Power"),
             InWattsSensorEntity(client, self, "ocean_grid_import_pwr", "Grid Import Power").with_energy(),
             OutWattsSensorEntity(client, self, "ocean_grid_export_pwr", "Grid Export Power").with_energy(),
+            SolarPowerSensorEntity(client, self, "shp_ext_pv_pwr", "Third-Party Inverter Power").with_icon("mdi:solar-power").with_energy(),
+        ] + [
+            # Per-circuit net power (+ consumption / - feeding back) and the part fed back, with
+            # its own energy. Disabled by default: most circuits only consume.
+            sensor
+            for n in range(1, self.CIRCUITS + 1)
+            for sensor in (
+                NamedCircuitWatts(client, self, f"ch_{n}_net", f"Circuit {n} Net Power", False).for_circuit(n, "Net Power"),
+                NamedCircuitWatts(client, self, f"ch_{n}_exp", f"Circuit {n} Export Power", False)
+                .for_circuit(n, "Export Power")
+                .with_energy(False),
+            )
         ] + [
             # Per-leg reactive / apparent power (254 fields 964..967) — see GRID_METER_FIELDS.
             MiscSensorEntity(client, self, f"grid_meter_{f}", title, enabled=False, diagnostic=True)
@@ -497,6 +526,34 @@ class OceanPanel(SmartHomePanel3):
         if grid is not None:
             result["ocean_grid_import_pwr"] = grid if grid > 0 else 0.0
             result["ocean_grid_export_pwr"] = -grid if grid < 0 else 0.0
+        # Travels with home load, so there an absent value means 0 (zero-omission).
+        if F_LOAD_PWR in fields:
+            third = _first(fields, F_THIRD_PARTY_INV_PWR, WIRE_F32) or 0.0
+            result["shp_ext_pv_pwr"] = max(round(third, 2), 0.0)
+
+    @override
+    def _decode_circuits(self, fields: FieldMap, result: dict[str, Any]) -> None:
+        """Add each circuit's signed net power to the inherited volt / watt / amp."""
+        super()._decode_circuits(fields, result)
+        for n in range(1, self.CIRCUITS + 1):
+            entry = _first(fields, self.CIRCUIT_FIELD_BASE + n - 1, WIRE_LEN)
+            if entry is not None:
+                # Consumption is sent negative; an absent value means 0, as for the parent.
+                result[f"ch_{n}_net"] = 0.0 - round(_first(_parse_fields(entry), 2, WIRE_F32) or 0.0, 2)
+
+    @override
+    def _combine_split_phase(self, result: dict[str, Any]) -> None:
+        """Fold net power onto a 240 V pair's primary leg like the parent, then split off export."""
+        super()._combine_split_phase(result)
+        for n, m in self._meta.items():
+            p = m.get("partner")
+            if p and n < p and f"ch_{n}_net" in result and f"ch_{p}_net" in result:
+                result[f"ch_{n}_net"] = round(result[f"ch_{n}_net"] + result[f"ch_{p}_net"], 2)
+                result[f"ch_{p}_net"] = 0.0
+        for n in range(1, self.CIRCUITS + 1):
+            net = result.get(f"ch_{n}_net")
+            if net is not None:
+                result[f"ch_{n}_exp"] = max(0.0 - net, 0.0)
 
     @override
     def _prepare_data(self, raw_data: bytes) -> dict[str, Any]:
@@ -609,6 +666,7 @@ class OceanProInverter(DeltaPro3):
             # Battery power, the inverter's own figure (254/21 field 518, signed:
             # + charge / - discharge). See F_BATT_PWR.
             WattsSensorEntity(client, self, "ocean_batt_pwr", "Battery Power").with_icon("mdi:home-battery"),
+            WattsSensorEntity(client, self, "generator_pow_setting", "Generator Input Limit", enabled=False, diagnostic=True).with_icon("mdi:generator-portable"),
             # Per-leg AC (PCS phase A/B): voltage, current and active power. Same 254/21
             # stream as PV/PCS-total — the split-phase voltage HA otherwise lacks entirely.
             VoltSensorEntity(client, self, "pcsA_voltage", "PCS Phase A Voltage").with_icon("mdi:sine-wave"),
@@ -838,11 +896,14 @@ class OceanProInverter(DeltaPro3):
             result["ocean_batt_pwr"] = round(v, 2)
 
     def _decode_battery_bank(self, fields: FieldMap, result: dict[str, Any]) -> None:
-        """Bank stored / full energy and the online pack count — see F_BATT_ENERGY."""
+        """Bank stored / full energy, online pack count and the generator input limit."""
         for key, fnum in F_BATT_ENERGY.items():
             v = _first(fields, fnum, WIRE_VARINT)
             if v is not None:
                 result[key] = v
+        generator = _first(fields, F_GENERATOR_POW_SETTING, WIRE_VARINT)
+        if generator is not None:
+            result["generator_pow_setting"] = generator
         online = _first(fields, F_BP_ONLINE_CNT, WIRE_VARINT)
         if online is not None:
             self._bp_online = online
