@@ -36,6 +36,35 @@ from custom_components.ecoflow_cloud.switch import EnabledEntity
 
 class StreamAC(BaseDevice):
     def sensors(self, client: EcoflowApiClient) -> list[SensorEntity]:
+        legacy_pv = any(float(self.data.params.get(k) or 0) > 0
+                        for k in ("powGetPv", "powGetPv2", "powGetPv3", "powGetPv4")
+                        )
+        # Per-PV power, voltage, current (Stream Ultra / Ultra X / AC Pro).
+        # Per-PV reporting depends on the firmware version installed:
+        #   - Firmware <  1.0.1.88: powGetPv / powGetPv2..4 emitted, per-PV
+        #     watts are correct, plugInInfoPv*Amp returns 0.
+        #   - Firmware >= 1.0.1.88: powGetPv* returns 0, per-PV data lives
+        #     in plugInInfoPv{,2,3,4}Amp + plugInInfoPv{,2,3,4}Vol instead.
+        # See issues #582, #584.
+        # The first payload decides which variant to register
+        #
+        pv_power: list[SensorEntity]
+        if legacy_pv:
+            pv_power = [
+                # Legacy-firmware path (powGetPv* keys)
+                WattsSensorEntity(client, self, "powGetPv", const.STREAM_POWER_PV_1),
+                WattsSensorEntity(client, self, "powGetPv2", const.STREAM_POWER_PV_2),
+                WattsSensorEntity(client, self, "powGetPv3", const.STREAM_POWER_PV_3),
+                WattsSensorEntity(client, self, "powGetPv4", const.STREAM_POWER_PV_4),
+            ]
+        else:
+            pv_power = [
+                # New-firmware (>= 1.0.1.88) path (computed amp x vol via StreamPvWattsSensorEntity)
+                StreamPvWattsSensorEntity(client, self, "plugInInfoPvAmp", const.STREAM_POWER_PV_1),
+                StreamPvWattsSensorEntity(client, self, "plugInInfoPv2Amp", const.STREAM_POWER_PV_2),
+                StreamPvWattsSensorEntity(client, self, "plugInInfoPv3Amp", const.STREAM_POWER_PV_3),
+                StreamPvWattsSensorEntity(client, self, "plugInInfoPv4Amp", const.STREAM_POWER_PV_4),
+            ]
         return [
             # "accuChgCap": 198511,
             CumulativeCapacitySensorEntity(client, self, "accuChgCap", const.ACCU_CHARGE_CAP, False),
@@ -195,30 +224,7 @@ class StreamAC(BaseDevice):
             # "powConsumptionMeasurement": 2,
             # "powGetBpCms": 1915.0862,
             WattsSensorEntity(client, self, "powGetBpCms", const.STREAM_POWER_BATTERY),
-            # Per-PV power, voltage, current (Stream Ultra / Ultra X / AC Pro).
-            # Per-PV reporting depends on the firmware version installed:
-            #   - Firmware <  1.0.1.88: powGetPv / powGetPv2..4 emitted, per-PV
-            #     watts are correct, plugInInfoPv*Amp returns 0.
-            #   - Firmware >= 1.0.1.88: powGetPv* returns 0, per-PV data lives
-            #     in plugInInfoPv{,2,3,4}Amp + plugInInfoPv{,2,3,4}Vol instead.
-            # See issues #582, #584. To stay firmware-agnostic we register BOTH
-            # mapping variants with auto_enable=True. HA enables whichever set
-            # first sees a non-zero value.
-            #
-            # New-firmware path (computed amp x vol via StreamPvWattsSensorEntity)
-            StreamPvWattsSensorEntity(client, self, "plugInInfoPvAmp", const.STREAM_POWER_PV_1, False, True),
-            StreamPvWattsSensorEntity(client, self, "plugInInfoPv2Amp", const.STREAM_POWER_PV_2, False, True),
-            StreamPvWattsSensorEntity(client, self, "plugInInfoPv3Amp", const.STREAM_POWER_PV_3, False, True),
-            StreamPvWattsSensorEntity(client, self, "plugInInfoPv4Amp", const.STREAM_POWER_PV_4, False, True),
-            # Legacy-firmware path (powGetPv* keys)
-            # "powGetPv": 0.0,
-            WattsSensorEntity(client, self, "powGetPv", const.STREAM_POWER_PV_1, False, True),
-            # "powGetPv2": 0.0,
-            WattsSensorEntity(client, self, "powGetPv2", const.STREAM_POWER_PV_2, False, True),
-            # "powGetPv3": 0.0,
-            WattsSensorEntity(client, self, "powGetPv3", const.STREAM_POWER_PV_3, False, True),
-            # "powGetPv4": 0.0,
-            WattsSensorEntity(client, self, "powGetPv4", const.STREAM_POWER_PV_4, False, True),
+            *pv_power,
             # Per-PV voltage + current (emitted by all Stream firmware versions)
             VoltSensorEntity(client, self, "plugInInfoPvVol", const.STREAM_IN_VOL_PV_1, False, True),
             VoltSensorEntity(client, self, "plugInInfoPv2Vol", const.STREAM_IN_VOL_PV_2, False, True),
